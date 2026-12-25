@@ -10,7 +10,14 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from app import ai_copilot, audit_log, config, decision_engine, finance_engine, parser, voice_service
 from app.consent import ConsentStore
-from app.db import get_connection
+from app.db import (
+    DB_LOCK,
+    bump_data_version,
+    cache_get,
+    cache_set,
+    clear_read_cache,
+    get_connection,
+)
 from app.models import (
     AccessRequestCreate,
     AccessRequestOut,
@@ -35,6 +42,7 @@ def _get_store():
 
 @asynccontextmanager
 async def lifespan(_app: FastAPI):
+    clear_read_cache()
     conn = get_connection()
     try:
         parser.ingest_tally_xml(conn, source_label="sample")
@@ -53,19 +61,28 @@ app = FastAPI(
 app.add_middleware(
     CORSMiddleware,
     allow_origins=config.ALLOWED_ORIGINS,
-    allow_credentials=("*" not in config.ALLOWED_ORIGINS),
+    allow_credentials=False if "*" in config.ALLOWED_ORIGINS else True,
     allow_methods=["*"],
     allow_headers=["*"],
+    max_age=3600,
 )
 
 
+@app.get("/")
+def root() -> dict[str, str]:
+    return {"status": "ok", "service": "Horizon Credit API"}
+
+
 def _build_health_payload() -> dict[str, Any]:
+    cached = cache_get("health")
+    if cached is not None:
+        return cached
     conn, consent = _get_store()
     try:
         meta = finance_engine._get_meta(conn)
         live_llm = bool(config.NVIDIA_API_KEY or config.GROQ_API_KEY)
         live_stt = bool(config.GROQ_API_KEY or config.SARVAM_API_KEY or config.NVIDIA_API_KEY)
-        return {
+        payload = {
             "status": "ok",
             "company": meta.get("company_name"),
             "source_xml_type": meta.get("source_xml_type", "sample"),
@@ -82,6 +99,8 @@ def _build_health_payload() -> dict[str, Any]:
                 "sarvam_configured": bool(config.SARVAM_API_KEY),
             },
         }
+        cache_set("health", payload)
+        return payload
     finally:
         conn.close()
 
@@ -173,11 +192,13 @@ def load_sample_xml() -> dict[str, Any]:
 def update_loan_ask(body: LoanAskUpdate) -> dict[str, Any]:
     conn, _ = _get_store()
     try:
-        conn.execute(
-            "INSERT OR REPLACE INTO ingestion_meta(key, value) VALUES ('requested_loan_amount_inr', ?)",
-            (str(int(round(body.loan_amount_inr))),),
-        )
-        conn.commit()
+        with DB_LOCK:
+            conn.execute(
+                "INSERT OR REPLACE INTO ingestion_meta(key, value) VALUES ('requested_loan_amount_inr', ?)",
+                (str(int(round(body.loan_amount_inr))),),
+            )
+            conn.commit()
+            bump_data_version()
         return {"requested_loan_amount_inr": finance_engine.get_requested_loan_amount(conn)}
     finally:
         conn.close()
@@ -187,6 +208,9 @@ def update_loan_ask(body: LoanAskUpdate) -> dict[str, Any]:
 
 @app.get("/api/owner/dashboard")
 def owner_dashboard() -> dict[str, Any]:
+    cached = cache_get("owner_dashboard")
+    if cached is not None:
+        return cached
     conn, consent = _get_store()
     try:
         summary = finance_engine.get_owner_summary(conn)
@@ -194,13 +218,15 @@ def owner_dashboard() -> dict[str, Any]:
         scopes = consent.list_scopes()
         requests = consent.list_requests()
         offer = consent.get_latest_offer()
-        return {
+        payload = {
             "summary": summary,
             "readiness_levers": levers,
             "scopes": scopes,
             "pending_requests": [r for r in requests if r["status"] == "pending"],
             "offer": offer,
         }
+        cache_set("owner_dashboard", payload)
+        return payload
     finally:
         conn.close()
 
@@ -342,6 +368,9 @@ def reset_demo() -> dict[str, Any]:
 
 @app.get("/api/lender/workbench")
 def lender_workbench() -> dict[str, Any]:
+    cached = cache_get("lender_workbench")
+    if cached is not None:
+        return cached
     conn, consent = _get_store()
     try:
         from app.consent import get_lender_workbench
@@ -350,6 +379,7 @@ def lender_workbench() -> dict[str, Any]:
         workbench["decision"] = decision_engine.evaluate_decision(
             conn, consent, respect_consent=True
         )
+        cache_set("lender_workbench", workbench)
         return workbench
     finally:
         conn.close()

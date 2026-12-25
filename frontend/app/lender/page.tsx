@@ -9,7 +9,7 @@ export default function LenderPage() {
   const { lenderData, auditEvents, healthInfo, connected, refresh } = useHorizonSync({
     loadOwner: false,
     loadLender: true,
-    pollMs: 1500,
+    pollMs: 3500,
   });
 
   return (

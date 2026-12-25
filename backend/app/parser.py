@@ -18,7 +18,7 @@ from pathlib import Path
 from typing import Any
 
 from app.config import XML_PATH
-from app.db import init_schema
+from app.db import DB_LOCK, bump_data_version, init_schema
 
 ZERO = Decimal("0.00")
 
@@ -78,16 +78,27 @@ def ingest_tally_xml(
 ) -> dict[str, Any]:
     """Parse any Tally XML export into SQLite idempotently."""
     target_xml = xml_path or XML_PATH
-    init_schema(conn)
+    with DB_LOCK:
+        init_schema(conn)
 
-    xml_hash = _xml_sha256(target_xml)
-    if not force:
-        row = conn.execute(
-            "SELECT value FROM ingestion_meta WHERE key = 'xml_sha256'"
-        ).fetchone()
-        v_count = conn.execute("SELECT COUNT(*) FROM vouchers").fetchone()[0]
-        if row and row["value"] == xml_hash and v_count > 0:
-            return {"status": "cached", "xml_sha256": xml_hash, "vouchers": v_count}
+        xml_hash = _xml_sha256(target_xml)
+        if not force:
+            row = conn.execute(
+                "SELECT value FROM ingestion_meta WHERE key = 'xml_sha256'"
+            ).fetchone()
+            v_count = conn.execute("SELECT COUNT(*) FROM vouchers").fetchone()[0]
+            if row and row["value"] == xml_hash and v_count > 0:
+                return {"status": "cached", "xml_sha256": xml_hash, "vouchers": v_count}
+
+        return _ingest_unlocked(conn, target_xml, xml_hash, source_label)
+
+
+def _ingest_unlocked(
+    conn: sqlite3.Connection,
+    target_xml: Path,
+    xml_hash: str,
+    source_label: str,
+) -> dict[str, Any]:
 
     try:
         tree = ET.parse(target_xml)
@@ -147,13 +158,16 @@ def ingest_tally_xml(
             }
         )
 
-    for ldata in ledgers_map.values():
-        conn.execute(
-            "INSERT INTO ledgers(name, parent, opening_raw_str, opening_paise) VALUES (?, ?, ?, ?)",
-            (ldata["name"], ldata["parent"], str(ldata["opening_dec"]), ldata["opening_paise"]),
-        )
+    conn.executemany(
+        "INSERT INTO ledgers(name, parent, opening_raw_str, opening_paise) VALUES (?, ?, ?, ?)",
+        [
+            (ldata["name"], ldata["parent"], str(ldata["opening_dec"]), ldata["opening_paise"])
+            for ldata in ledgers_map.values()
+        ],
+    )
 
     # 2. Stock Items
+    stock_rows_to_insert = []
     for st in root.findall(".//STOCKITEM"):
         name = (st.attrib.get("NAME") or st.findtext("NAME") or "").strip()
         if not name:
@@ -163,14 +177,18 @@ def ingest_tally_xml(
         ov = abs(to_dec(st.findtext("OPENINGVALUE")))
         cq, _ = parse_qty(st.findtext("CLOSINGBALANCE"))
         cv = abs(to_dec(st.findtext("CLOSINGVALUE")))
-        conn.execute(
+        stock_rows_to_insert.append(
+            (name, unit, str(oq), str(ov), to_paise(ov), str(cq), str(cv), to_paise(cv))
+        )
+    if stock_rows_to_insert:
+        conn.executemany(
             """
             INSERT OR REPLACE INTO stock_items(
                 name, unit, opening_qty_str, opening_value_str, opening_value_paise,
                 closing_qty_str, closing_value_str, closing_value_paise
             ) VALUES (?, ?, ?, ?, ?, ?, ?, ?)
             """,
-            (name, unit, str(oq), str(ov), to_paise(ov), str(cq), str(cv), to_paise(cv)),
+            stock_rows_to_insert,
         )
 
     # 3. Vouchers (sorted chronologically)
@@ -371,6 +389,7 @@ def ingest_tally_xml(
         )
 
     conn.commit()
+    bump_data_version()
     return {
         "status": "ingested",
         "company_name": company_name,

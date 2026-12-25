@@ -9,7 +9,7 @@ export default function OwnerPage() {
   const { ownerData, healthInfo, connected, refresh } = useHorizonSync({
     loadOwner: true,
     loadLender: false,
-    pollMs: 1500,
+    pollMs: 3500,
   });
 
   return (

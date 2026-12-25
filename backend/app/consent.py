@@ -15,6 +15,7 @@ from decimal import Decimal
 from typing import Any
 
 from app import finance_engine
+from app.db import DB_LOCK, bump_consent_version
 
 
 SCOPE_DEFINITIONS: list[dict[str, Any]] = [
@@ -169,59 +170,66 @@ class ConsentStore:
         count = self.conn.execute("SELECT COUNT(*) FROM consent_scopes").fetchone()[0]
         if count == len(SCOPE_DEFINITIONS):
             return
-        now = _now_iso()
-        for s in SCOPE_DEFINITIONS:
-            self.conn.execute(
-                """
-                INSERT OR IGNORE INTO consent_scopes(
-                    scope_id, title, owner_title, lender_title,
-                    what_it_shows_lender, risk_flag_for_owner, impact_level,
-                    shared, default_shared, updated_at
-                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-                """,
-                (
-                    s["scope_id"],
-                    s["title"],
-                    s["owner_title"],
-                    s["lender_title"],
-                    s["what_it_shows_lender"],
-                    s["risk_flag_for_owner"],
-                    s["impact_level"],
-                    1 if s["default_shared"] else 0,
-                    1 if s["default_shared"] else 0,
-                    now,
-                ),
-            )
-        self.conn.commit()
+        with DB_LOCK:
+            count = self.conn.execute("SELECT COUNT(*) FROM consent_scopes").fetchone()[0]
+            if count == len(SCOPE_DEFINITIONS):
+                return
+            now = _now_iso()
+            for s in SCOPE_DEFINITIONS:
+                self.conn.execute(
+                    """
+                    INSERT OR IGNORE INTO consent_scopes(
+                        scope_id, title, owner_title, lender_title,
+                        what_it_shows_lender, risk_flag_for_owner, impact_level,
+                        shared, default_shared, updated_at
+                    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                    """,
+                    (
+                        s["scope_id"],
+                        s["title"],
+                        s["owner_title"],
+                        s["lender_title"],
+                        s["what_it_shows_lender"],
+                        s["risk_flag_for_owner"],
+                        s["impact_level"],
+                        1 if s["default_shared"] else 0,
+                        1 if s["default_shared"] else 0,
+                        now,
+                    ),
+                )
+            self.conn.commit()
+            bump_consent_version()
 
     def reset_demo(self) -> list[dict[str, Any]]:
         now = _now_iso()
-        self.conn.execute("DELETE FROM lender_offers")
-        self.conn.execute("DELETE FROM access_requests")
-        self.conn.execute("DELETE FROM consent_scopes")
-        for s in SCOPE_DEFINITIONS:
-            self.conn.execute(
-                """
-                INSERT INTO consent_scopes(
-                    scope_id, title, owner_title, lender_title,
-                    what_it_shows_lender, risk_flag_for_owner, impact_level,
-                    shared, default_shared, updated_at
-                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-                """,
-                (
-                    s["scope_id"],
-                    s["title"],
-                    s["owner_title"],
-                    s["lender_title"],
-                    s["what_it_shows_lender"],
-                    s["risk_flag_for_owner"],
-                    s["impact_level"],
-                    1 if s["default_shared"] else 0,
-                    1 if s["default_shared"] else 0,
-                    now,
-                ),
-            )
-        self.conn.commit()
+        with DB_LOCK:
+            self.conn.execute("DELETE FROM lender_offers")
+            self.conn.execute("DELETE FROM access_requests")
+            self.conn.execute("DELETE FROM consent_scopes")
+            for s in SCOPE_DEFINITIONS:
+                self.conn.execute(
+                    """
+                    INSERT INTO consent_scopes(
+                        scope_id, title, owner_title, lender_title,
+                        what_it_shows_lender, risk_flag_for_owner, impact_level,
+                        shared, default_shared, updated_at
+                    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                    """,
+                    (
+                        s["scope_id"],
+                        s["title"],
+                        s["owner_title"],
+                        s["lender_title"],
+                        s["what_it_shows_lender"],
+                        s["risk_flag_for_owner"],
+                        s["impact_level"],
+                        1 if s["default_shared"] else 0,
+                        1 if s["default_shared"] else 0,
+                        now,
+                    ),
+                )
+            self.conn.commit()
+            bump_consent_version()
         return self.list_scopes()
 
     def list_scopes(self) -> list[dict[str, Any]]:
@@ -262,20 +270,22 @@ class ConsentStore:
         if scope_id not in SCOPE_BY_ID:
             raise ValueError(f"Unknown scope_id: {scope_id}")
         now = _now_iso()
-        self.conn.execute(
-            "UPDATE consent_scopes SET shared = ?, updated_at = ? WHERE scope_id = ?",
-            (1 if shared else 0, now, scope_id),
-        )
-        if shared:
+        with DB_LOCK:
             self.conn.execute(
-                """
-                UPDATE access_requests
-                SET status = 'approved', resolved_at = ?
-                WHERE scope_id = ? AND status = 'pending'
-                """,
-                (now, scope_id),
+                "UPDATE consent_scopes SET shared = ?, updated_at = ? WHERE scope_id = ?",
+                (1 if shared else 0, now, scope_id),
             )
-        self.conn.commit()
+            if shared:
+                self.conn.execute(
+                    """
+                    UPDATE access_requests
+                    SET status = 'approved', resolved_at = ?
+                    WHERE scope_id = ? AND status = 'pending'
+                    """,
+                    (now, scope_id),
+                )
+            self.conn.commit()
+            bump_consent_version()
         return next(s for s in self.list_scopes() if s["scope_id"] == scope_id)
 
     def list_requests(self) -> list[dict[str, Any]]:
@@ -306,41 +316,45 @@ class ConsentStore:
         self.ensure_seeded()
         if scope_id not in SCOPE_BY_ID:
             raise ValueError(f"Unknown scope_id: {scope_id}")
-        existing = self.conn.execute(
-            "SELECT id FROM access_requests WHERE scope_id = ? AND status = 'pending'",
-            (scope_id,),
-        ).fetchone()
-        if existing:
-            return next(r for r in self.list_requests() if r["id"] == existing["id"])
-        now = _now_iso()
-        cur = self.conn.execute(
-            """
-            INSERT INTO access_requests(scope_id, reason, requested_by, status, created_at)
-            VALUES (?, ?, ?, 'pending', ?)
-            """,
-            (scope_id, reason, requested_by, now),
-        )
-        self.conn.commit()
+        with DB_LOCK:
+            existing = self.conn.execute(
+                "SELECT id FROM access_requests WHERE scope_id = ? AND status = 'pending'",
+                (scope_id,),
+            ).fetchone()
+            if existing:
+                return next(r for r in self.list_requests() if r["id"] == existing["id"])
+            now = _now_iso()
+            cur = self.conn.execute(
+                """
+                INSERT INTO access_requests(scope_id, reason, requested_by, status, created_at)
+                VALUES (?, ?, ?, 'pending', ?)
+                """,
+                (scope_id, reason, requested_by, now),
+            )
+            self.conn.commit()
+            bump_consent_version()
         return next(r for r in self.list_requests() if r["id"] == cur.lastrowid)
 
     def resolve_request(self, request_id: int, status: str) -> dict[str, Any]:
         self.ensure_seeded()
-        row = self.conn.execute(
-            "SELECT * FROM access_requests WHERE id = ?", (request_id,)
-        ).fetchone()
-        if not row:
-            raise ValueError(f"Unknown request_id: {request_id}")
-        now = _now_iso()
-        self.conn.execute(
-            "UPDATE access_requests SET status = ?, resolved_at = ? WHERE id = ?",
-            (status, now, request_id),
-        )
-        if status == "approved":
+        with DB_LOCK:
+            row = self.conn.execute(
+                "SELECT * FROM access_requests WHERE id = ?", (request_id,)
+            ).fetchone()
+            if not row:
+                raise ValueError(f"Unknown request_id: {request_id}")
+            now = _now_iso()
             self.conn.execute(
-                "UPDATE consent_scopes SET shared = 1, updated_at = ? WHERE scope_id = ?",
-                (now, row["scope_id"]),
+                "UPDATE access_requests SET status = ?, resolved_at = ? WHERE id = ?",
+                (status, now, request_id),
             )
-        self.conn.commit()
+            if status == "approved":
+                self.conn.execute(
+                    "UPDATE consent_scopes SET shared = 1, updated_at = ? WHERE scope_id = ?",
+                    (now, row["scope_id"]),
+                )
+            self.conn.commit()
+            bump_consent_version()
         return next(r for r in self.list_requests() if r["id"] == request_id)
 
     def save_lender_offer(
@@ -365,31 +379,33 @@ class ConsentStore:
         ).get("note") or f"Sanction ₹{amount_inr/1e5:.1f}L at {annual_rate_pct:.1f}% for {tenure_months} months."
 
         now = _now_iso()
-        self.conn.execute("DELETE FROM lender_offers")
-        cur = self.conn.execute(
-            """
-            INSERT INTO lender_offers(
-                amount_paise, annual_rate_pct, tenure_months, proposed_emi_paise,
-                verdict, verdict_title, score_earned, confidence_pct,
-                conditions_json, note, created_by, created_at
-            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-            """,
-            (
-                amount_paise,
-                float(annual_rate_pct),
-                int(tenure_months),
-                emi_paise,
-                str(decision["verdict"]),
-                str(decision["verdict_title"]),
-                float(decision["score_earned"]),
-                int(decision["confidence_pct"]),
-                json.dumps(conditions),
-                note_text,
-                created_by,
-                now,
-            ),
-        )
-        self.conn.commit()
+        with DB_LOCK:
+            self.conn.execute("DELETE FROM lender_offers")
+            cur = self.conn.execute(
+                """
+                INSERT INTO lender_offers(
+                    amount_paise, annual_rate_pct, tenure_months, proposed_emi_paise,
+                    verdict, verdict_title, score_earned, confidence_pct,
+                    conditions_json, note, created_by, created_at
+                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                """,
+                (
+                    amount_paise,
+                    float(annual_rate_pct),
+                    int(tenure_months),
+                    emi_paise,
+                    str(decision["verdict"]),
+                    str(decision["verdict_title"]),
+                    float(decision["score_earned"]),
+                    int(decision["confidence_pct"]),
+                    json.dumps(conditions),
+                    note_text,
+                    created_by,
+                    now,
+                ),
+            )
+            self.conn.commit()
+            bump_consent_version()
         return self.get_latest_offer() or {"id": cur.lastrowid}
 
     def get_latest_offer(self) -> dict[str, Any] | None:

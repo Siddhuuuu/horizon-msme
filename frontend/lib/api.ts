@@ -19,16 +19,31 @@ export const API_BASE = (
 ).replace(/\/+$/, "");
 
 async function req<T>(path: string, init?: RequestInit): Promise<T> {
-  const res = await fetch(`${API_BASE}${path}`, {
+  const method = (init?.method || "GET").toUpperCase();
+  const isJsonBody =
+    method !== "GET" &&
+    method !== "HEAD" &&
+    init?.body !== undefined &&
+    !(init.body instanceof FormData);
+
+  const headers: Record<string, string> = {};
+  if (isJsonBody) {
+    headers["Content-Type"] = "application/json";
+  }
+  if (init?.headers) {
+    Object.assign(headers, init.headers);
+  }
+
+  const fetchOpts: RequestInit = {
     ...init,
-    headers: {
-      ...(init?.body instanceof FormData
-        ? {}
-        : { "Content-Type": "application/json" }),
-      ...(init?.headers || {}),
-    },
+    method,
     cache: "no-store",
-  });
+  };
+  if (Object.keys(headers).length > 0) {
+    fetchOpts.headers = headers;
+  }
+
+  const res = await fetch(`${API_BASE}${path}`, fetchOpts);
   if (!res.ok) {
     const txt = await res.text();
     throw new Error(`API ${res.status}: ${txt}`);

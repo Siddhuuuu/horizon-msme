@@ -11,7 +11,7 @@ export default function BridgePage() {
     useHorizonSync({
       loadOwner: true,
       loadLender: true,
-      pollMs: 1200,
+      pollMs: 3500,
     });
 
   return (

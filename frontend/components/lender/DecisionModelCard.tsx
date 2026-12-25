@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import {
   AlertTriangle,
   Check,
@@ -44,12 +44,23 @@ export function DecisionModelCard({
   const [openCov, setOpenCov] = useState<Record<string, boolean>>({});
   const [sendingOffer, setSendingOffer] = useState(false);
   const [offerJustSent, setOfferJustSent] = useState(false);
+  const initialDecisionRef = useRef(initialDecision);
+  initialDecisionRef.current = initialDecision;
 
   useEffect(() => {
     setLoanAmt(defaultLoanAsk);
   }, [defaultLoanAsk]);
 
   useEffect(() => {
+    if (
+      loanAmt === defaultLoanAsk &&
+      ratePct === 12.5 &&
+      tenure === 60 &&
+      stressPct === 0
+    ) {
+      setDecision(initialDecisionRef.current);
+      return;
+    }
     let active = true;
     const t = setTimeout(async () => {
       try {
@@ -64,36 +75,12 @@ export function DecisionModelCard({
       } catch {
         // ignore transient errors
       }
-    }, 150);
-    const canSendOffer =
-    decision.confidence_pct >= 70 && decision.verdict !== "DECLINE";
-
-  async function handleSendOffer() {
-    if (!canSendOffer || sendingOffer) return;
-    setSendingOffer(true);
-    try {
-      await api.sendOffer({
-        loan_amount_inr: loanAmt,
-        annual_rate_pct: ratePct,
-        tenure_months: tenure,
-        revenue_stress_pct: stressPct,
-      });
-      setOfferJustSent(true);
-      onOfferSent?.();
-      toast.success("Conditional offer sent to Owner's phone!");
-      setTimeout(() => setOfferJustSent(false), 3000);
-    } catch (e) {
-      toast.error(e instanceof Error ? e.message : "Unable to send offer");
-    } finally {
-      setSendingOffer(false);
-    }
-  }
-
-  return () => {
+    }, 220);
+    return () => {
       active = false;
       clearTimeout(t);
     };
-  }, [loanAmt, ratePct, tenure, stressPct, sharedCount]);
+  }, [loanAmt, ratePct, tenure, stressPct, sharedCount, defaultLoanAsk]);
 
   const verdictBadge = (() => {
     switch (decision.verdict) {

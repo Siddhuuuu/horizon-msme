@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import {
   ArrowRight,
   Bell,
@@ -84,14 +84,23 @@ export function OwnerApp({
   const [openProof, setOpenProof] = useState<Record<string, boolean>>({});
 
   const copy = OWNER_COPY[lang];
+  const defaultLoanReq = data?.summary.loan_request_inr;
+  const defaultSim = data?.summary.default_loan_simulation;
+  const defaultSimRef = useRef(defaultSim);
+  defaultSimRef.current = defaultSim;
 
   useEffect(() => {
-    if (!data) return;
-    setLoanAmt(data.summary.loan_request_inr);
-    setSim(data.summary.default_loan_simulation);
-  }, [data?.summary.company_name, data?.summary.loan_request_inr]);
+    if (defaultLoanReq === undefined || !defaultSimRef.current) return;
+    setLoanAmt(defaultLoanReq);
+    setSim(defaultSimRef.current);
+  }, [data?.summary.company_name, defaultLoanReq]);
 
   useEffect(() => {
+    if (defaultLoanReq === undefined || !defaultSimRef.current) return;
+    if (loanAmt === defaultLoanReq && ratePct === 12.5 && tenure === 60) {
+      setSim(defaultSimRef.current);
+      return;
+    }
     const t = setTimeout(async () => {
       try {
         const res = await api.simulateLoan({
@@ -103,9 +112,9 @@ export function OwnerApp({
       } catch {
         // ignore transient errors
       }
-    }, 180);
+    }, 220);
     return () => clearTimeout(t);
-  }, [loanAmt, ratePct, tenure]);
+  }, [loanAmt, ratePct, tenure, defaultLoanReq]);
 
   if (!data) {
     return (

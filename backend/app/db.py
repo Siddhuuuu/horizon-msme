@@ -3,8 +3,51 @@
 from __future__ import annotations
 
 import sqlite3
+import threading
 from pathlib import Path
+from typing import Any
 from app.config import DB_PATH
+
+DB_LOCK = threading.RLock()
+_CACHE_LOCK = threading.Lock()
+_DATA_VERSION = 1
+_CONSENT_VERSION = 1
+_READ_CACHE: dict[tuple[str, str, int, int], Any] = {}
+
+
+def bump_data_version() -> int:
+    global _DATA_VERSION
+    with _CACHE_LOCK:
+        _DATA_VERSION += 1
+        _READ_CACHE.clear()
+        return _DATA_VERSION
+
+
+def bump_consent_version() -> int:
+    global _CONSENT_VERSION
+    with _CACHE_LOCK:
+        _CONSENT_VERSION += 1
+        _READ_CACHE.clear()
+        return _CONSENT_VERSION
+
+
+def clear_read_cache() -> None:
+    with _CACHE_LOCK:
+        _READ_CACHE.clear()
+
+
+def cache_get(endpoint_key: str, db_path: Path | None = None) -> Any | None:
+    key = (str(db_path or DB_PATH), endpoint_key, _DATA_VERSION, _CONSENT_VERSION)
+    with _CACHE_LOCK:
+        return _READ_CACHE.get(key)
+
+
+def cache_set(endpoint_key: str, value: Any, db_path: Path | None = None) -> None:
+    key = (str(db_path or DB_PATH), endpoint_key, _DATA_VERSION, _CONSENT_VERSION)
+    with _CACHE_LOCK:
+        if len(_READ_CACHE) > 64:
+            _READ_CACHE.clear()
+        _READ_CACHE[key] = value
 
 
 SCHEMA_SQL = """
@@ -132,12 +175,16 @@ CREATE TABLE IF NOT EXISTS lender_offers (
 def get_connection(db_path: Path | None = None) -> sqlite3.Connection:
     target = db_path or DB_PATH
     target.parent.mkdir(parents=True, exist_ok=True)
-    conn = sqlite3.connect(str(target), check_same_thread=False)
+    conn = sqlite3.connect(str(target), timeout=30.0, check_same_thread=False)
     conn.row_factory = sqlite3.Row
+    conn.execute("PRAGMA busy_timeout=30000;")
+    conn.execute("PRAGMA journal_mode=WAL;")
+    conn.execute("PRAGMA synchronous=NORMAL;")
     conn.execute("PRAGMA foreign_keys = ON;")
     return conn
 
 
 def init_schema(conn: sqlite3.Connection) -> None:
-    conn.executescript(SCHEMA_SQL)
-    conn.commit()
+    with DB_LOCK:
+        conn.executescript(SCHEMA_SQL)
+        conn.commit()
