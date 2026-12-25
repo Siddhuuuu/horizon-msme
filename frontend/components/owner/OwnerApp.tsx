@@ -43,6 +43,7 @@ import { Badge } from "../ui/badge";
 import { Button } from "../ui/button";
 import { Slider } from "../ui/slider";
 import { Switch } from "../ui/switch";
+import { MarkdownMessage } from "../MarkdownMessage";
 import { VoucherChip, VoucherInspectorDialog } from "../VoucherInspectorDialog";
 import { SpeakAnswerIcon, VoiceMicButton } from "./VoiceMicButton";
 
@@ -839,8 +840,12 @@ export function OwnerApp({
                     : "mr-1 border border-[#E7E5E4] bg-white text-slate-800 space-y-2"
                 )}
               >
-                <div className="whitespace-pre-wrap leading-relaxed">
-                  {m.content}
+                <div className="leading-relaxed">
+                  {m.role === "assistant" ? (
+                    <MarkdownMessage content={m.content} />
+                  ) : (
+                    <div className="whitespace-pre-wrap">{m.content}</div>
+                  )}
                 </div>
 
                 {m.ai && (

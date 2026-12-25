@@ -426,7 +426,8 @@ def _build_single_system_prompt(
         "hidden customer names, figures, or percentages. State clearly which scope is locked and set recommended_action "
         "to type=\"request_scope\" with target=\"<scope_id>\".\n"
         "3. Cite exact voucher numbers returned by tools when making factual claims.\n"
-        "4. After calling tools for data, respond with plain text containing ONLY valid JSON matching this schema (do NOT call any tool named 'json'):\n"
+        "4. Formatting: write crisp, plain prose and short bullets. Avoid '***' and avoid putting '**bold**' inside Markdown table cells; keep tables compact (max 3 columns) with short labels so they fit cleanly in a 390px copilot panel.\n"
+        "5. After calling tools for data, respond with plain text containing ONLY valid JSON matching this schema (do NOT call any tool named 'json'):\n"
         "{\n"
         '  "answer_markdown": "concise markdown response",\n'
         '  "key_metrics": [{"label": "...", "value": "...", "status": "good|warn|risk|neutral"}],\n'

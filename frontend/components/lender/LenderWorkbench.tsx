@@ -44,6 +44,7 @@ import { cn } from "@/lib/utils";
 import { Badge } from "../ui/badge";
 import { Button } from "../ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "../ui/card";
+import { MarkdownMessage } from "../MarkdownMessage";
 import { VoucherChip, VoucherInspectorDialog } from "../VoucherInspectorDialog";
 import { DecisionModelCard } from "./DecisionModelCard";
 
@@ -162,10 +163,11 @@ export function LenderWorkbench({
   const [newlyUnlocked, setNewlyUnlocked] = useState<Record<string, boolean>>({});
   const prevSharedRef = useRef<Record<string, boolean>>({});
 
-  // Slide-over AI Drawer state
+  // Docked AI Side Panel state
   const [aiInput, setAiInput] = useState("");
   const [aiLoading, setAiLoading] = useState(false);
   const [aiMessages, setAiMessages] = useState<LenderChatEntry[]>([]);
+  const [promptsOpen, setPromptsOpen] = useState(false);
   const [openSources, setOpenSources] = useState<Record<string, boolean>>({});
   const [lastChatSharedCount, setLastChatSharedCount] = useState<number | null>(null);
 
@@ -289,58 +291,63 @@ export function LenderWorkbench({
     aiMessages.length > 0;
 
   return (
-    <div className="space-y-4">
-      {/* Slim 1-Row Sticky Underwriting Header */}
-      <div className="rounded-2xl border border-[#E7E5E4] bg-white px-4 py-3 shadow-2xs flex flex-wrap items-center justify-between gap-3">
-        <div className="flex items-center gap-2.5 flex-wrap min-w-0">
-          <h2 className="text-sm font-bold tracking-tight text-slate-900 truncate">
-            {applicant.company_name}
-          </h2>
-          <Badge variant="teal" className="tabular-nums">
-            Ask {formatLakhs(applicant.loan_ask_inr, 1)}
-          </Badge>
-          <Badge
-            variant={visibility.shared_count === 6 ? "good" : "warn"}
-            className="tabular-nums"
-          >
-            {visibility.shared_count} / {visibility.total_scopes} Scopes
-          </Badge>
-          <Badge variant={verdictPill.variant} className="tabular-nums">
-            {decision.score_earned}/{decision.score_visible_max} • {verdictPill.text}
-          </Badge>
-        </div>
-
-        <div className="flex items-center gap-2">
-          <div className="flex items-center rounded-xl bg-stone-100 p-0.5 border border-[#E7E5E4]">
-            {(
-              [
-                { id: "signals", label: "Signals & Financials" },
-                { id: "decision", label: "Decision & Stress" },
-                { id: "qa", label: `Q&A (${allChecklist.length})` },
-              ] as const
-            ).map((t) => (
-              <button
-                key={t.id}
-                type="button"
-                onClick={() => setActiveTab(t.id)}
-                className={cn(
-                  "rounded-lg px-2.5 py-1 text-xs font-medium transition-colors cursor-pointer",
-                  activeTab === t.id
-                    ? "bg-white text-slate-900 shadow-2xs"
-                    : "text-slate-600 hover:text-slate-900"
-                )}
-              >
-                {t.label}
-              </button>
-            ))}
+    <div className="flex w-full items-start gap-4">
+      <div className="flex-1 min-w-0 transition-all duration-200 space-y-4">
+        {/* Slim 1-Row Sticky Underwriting Header */}
+        <div className="rounded-2xl border border-[#E7E5E4] bg-white px-4 py-3 shadow-2xs flex flex-wrap items-center justify-between gap-3">
+          <div className="flex items-center gap-2.5 flex-wrap min-w-0">
+            <h2 className="text-sm font-bold tracking-tight text-slate-900 truncate">
+              {applicant.company_name}
+            </h2>
+            <Badge variant="teal" className="tabular-nums">
+              Ask {formatLakhs(applicant.loan_ask_inr, 1)}
+            </Badge>
+            <Badge
+              variant={visibility.shared_count === 6 ? "good" : "warn"}
+              className="tabular-nums"
+            >
+              {visibility.shared_count} / {visibility.total_scopes} Scopes
+            </Badge>
+            <Badge variant={verdictPill.variant} className="tabular-nums">
+              {decision.score_earned}/{decision.score_visible_max} • {verdictPill.text}
+            </Badge>
           </div>
 
-          <Button size="sm" onClick={() => setDrawerOpen(true)}>
-            <Sparkles className="h-3.5 w-3.5" />
-            Credit AI
-          </Button>
+          <div className="flex items-center gap-2">
+            <div className="flex items-center rounded-xl bg-stone-100 p-0.5 border border-[#E7E5E4]">
+              {(
+                [
+                  { id: "signals", label: "Signals & Financials" },
+                  { id: "decision", label: "Decision & Stress" },
+                  { id: "qa", label: `Q&A (${allChecklist.length})` },
+                ] as const
+              ).map((t) => (
+                <button
+                  key={t.id}
+                  type="button"
+                  onClick={() => setActiveTab(t.id)}
+                  className={cn(
+                    "rounded-lg px-2.5 py-1 text-xs font-medium transition-colors cursor-pointer",
+                    activeTab === t.id
+                      ? "bg-white text-slate-900 shadow-2xs"
+                      : "text-slate-600 hover:text-slate-900"
+                  )}
+                >
+                  {t.label}
+                </button>
+              ))}
+            </div>
+
+            <Button
+              size="sm"
+              variant={drawerOpen ? "outline" : "primary"}
+              onClick={() => setDrawerOpen((prev) => !prev)}
+            >
+              <Sparkles className="h-3.5 w-3.5" />
+              {drawerOpen ? "Hide AI" : "Credit AI"}
+            </Button>
+          </div>
         </div>
-      </div>
 
       {/* TAB 1: SIGNALS & FINANCIALS (DEFAULT) */}
       {activeTab === "signals" && (
@@ -910,208 +917,6 @@ export function LenderWorkbench({
         </div>
       )}
 
-      {/* RIGHT SLIDE-OVER CREDIT AI DRAWER */}
-      {drawerOpen && (
-        <div className="fixed inset-0 z-50 flex justify-end bg-slate-950/30 backdrop-blur-xs">
-          <div className="w-full max-w-[440px] h-full bg-white border-l border-[#E7E5E4] shadow-2xl flex flex-col">
-            <div className="px-4 py-3.5 border-b border-[#E7E5E4] flex items-center justify-between gap-2">
-              <div>
-                <div className="flex items-center gap-2">
-                  <Sparkles className="h-4 w-4 text-blue-600" />
-                  <h3 className="text-sm font-bold text-slate-900">
-                    Credit Analyst AI
-                  </h3>
-                </div>
-                <div className="flex items-center gap-1.5 mt-1">
-                  <Badge variant="outline" className="text-[10px]">
-                    <ShieldCheck className="h-3 w-3 text-emerald-600" />
-                    {providerBadge}
-                  </Badge>
-                  <Badge variant="teal" className="text-[10px] tabular-nums">
-                    {visibility.shared_count}/{visibility.total_scopes} shared
-                  </Badge>
-                </div>
-              </div>
-              <button
-                type="button"
-                onClick={() => setDrawerOpen(false)}
-                className="rounded-lg p-1.5 text-slate-400 hover:bg-stone-100 hover:text-slate-800 cursor-pointer"
-              >
-                <X className="h-4 w-4" />
-              </button>
-            </div>
-
-            <div className="p-3.5 border-b border-[#E7E5E4] space-y-1.5 bg-stone-50/70">
-              {LENDER_PROMPTS.map((q) => (
-                <button
-                  key={q}
-                  type="button"
-                  onClick={() => askLenderAI(q)}
-                  className="w-full text-left rounded-xl border border-[#E7E5E4] bg-white px-2.5 py-1.5 text-[11px] text-slate-700 hover:bg-blue-50 hover:border-blue-200 cursor-pointer"
-                >
-                  {q}
-                </button>
-              ))}
-            </div>
-
-            <div className="flex-1 overflow-y-auto p-3.5 space-y-2.5">
-              {aiMessages.length === 0 && (
-                <div className="rounded-xl border border-dashed border-[#E7E5E4] p-5 text-center text-xs text-slate-500">
-                  Ask an underwriting question or tap a prompt above. Locked scopes trigger 1-click access requests.
-                </div>
-              )}
-
-              {aiMessages.map((m) => (
-                <div
-                  key={m.id}
-                  className={cn(
-                    "rounded-xl p-3 text-xs",
-                    m.role === "user"
-                      ? "ml-8 bg-slate-900 text-white"
-                      : "border border-[#E7E5E4] bg-white text-slate-800 space-y-2"
-                  )}
-                >
-                  <div className="whitespace-pre-wrap leading-relaxed">
-                    {m.content}
-                  </div>
-                  {m.ai && (
-                    <>
-                      {m.ai.key_metrics.length > 0 && (
-                        <div className="flex flex-wrap gap-1">
-                          {m.ai.key_metrics.map((km, idx) => (
-                            <Badge
-                              key={idx}
-                              variant={
-                                km.status === "good"
-                                  ? "good"
-                                  : km.status === "warn"
-                                  ? "warn"
-                                  : km.status === "risk"
-                                  ? "risk"
-                                  : "default"
-                              }
-                              className="tabular-nums"
-                            >
-                              {km.label}: {km.value}
-                            </Badge>
-                          ))}
-                        </div>
-                      )}
-                      {m.ai.recommended_action && (
-                        <div>
-                          {m.ai.recommended_action.type === "request_scope" ? (
-                            <Button
-                              size="sm"
-                              className="w-full"
-                              onClick={() =>
-                                requestScope(
-                                  m.ai!.recommended_action!.target as ScopeId,
-                                  `Requested via Credit AI: "${m.ai!.recommended_action!.label}"`
-                                )
-                              }
-                            >
-                              <Unlock className="h-3.5 w-3.5" />
-                              {m.ai.recommended_action.label}
-                            </Button>
-                          ) : (
-                            <Button
-                              variant="outline"
-                              size="sm"
-                              className="w-full"
-                              onClick={() =>
-                                addQuestion(m.ai!.recommended_action!.target)
-                              }
-                            >
-                              <Plus className="h-3.5 w-3.5" />
-                              {m.ai.recommended_action.label}
-                            </Button>
-                          )}
-                        </div>
-                      )}
-                      <div className="flex items-center justify-between pt-1 border-t border-stone-100 text-[10px] text-slate-500">
-                        {m.ai.citations.length > 0 ? (
-                          <button
-                            type="button"
-                            onClick={() =>
-                              setOpenSources((p) => ({ ...p, [m.id]: !p[m.id] }))
-                            }
-                            className="inline-flex items-center gap-1 font-medium text-blue-700 hover:underline cursor-pointer"
-                          >
-                            <FileText className="h-3 w-3" />
-                            Sources ({m.ai.citations.length})
-                          </button>
-                        ) : (
-                          <span>
-                            {m.ai.locked_scopes_triggered.length > 0
-                              ? "Consent Gated"
-                              : "Grounded"}
-                          </span>
-                        )}
-                        <span className="font-mono">{m.ai.model_used}</span>
-                      </div>
-                      {openSources[m.id] && m.ai.citations.length > 0 && (
-                        <div className="rounded-lg bg-stone-50 border border-[#E7E5E4] p-2 space-y-1.5">
-                          {m.ai.citations.map((c, ci) => (
-                            <div
-                              key={ci}
-                              className="flex items-center justify-between gap-2 text-[10px] text-slate-700"
-                            >
-                              <div className="flex items-center gap-1.5 min-w-0">
-                                <VoucherChip
-                                  voucherNumber={c.voucher_number}
-                                  onSelect={setSelectedVoucher}
-                                  tone="blue"
-                                />
-                                <span className="font-mono text-slate-400 truncate">
-                                  {c.date}
-                                </span>
-                              </div>
-                              <span className="font-semibold font-mono tabular-nums shrink-0">
-                                {c.amount}
-                              </span>
-                            </div>
-                          ))}
-                        </div>
-                      )}
-                    </>
-                  )}
-                </div>
-              ))}
-
-              {staleChat && (
-                <div className="rounded-xl border border-blue-200 bg-blue-50 px-3 py-2 text-[11px] font-medium text-blue-900 text-center">
-                  Data updated ({visibility.shared_count}/{visibility.total_scopes} shared) — ask again to refresh
-                </div>
-              )}
-
-              {aiLoading && (
-                <div className="rounded-xl border border-[#E7E5E4] bg-stone-50 p-3 text-xs text-slate-500">
-                  Running scope-gated queries...
-                </div>
-              )}
-            </div>
-
-            <form
-              onSubmit={(e) => {
-                e.preventDefault();
-                askLenderAI(aiInput);
-              }}
-              className="p-3.5 border-t border-[#E7E5E4] flex items-center gap-2"
-            >
-              <input
-                type="text"
-                value={aiInput}
-                onChange={(e) => setAiInput(e.target.value)}
-                placeholder="Ask underwriting question..."
-                className="flex-1 rounded-xl border border-[#E7E5E4] bg-white px-3 py-2 text-xs outline-none focus:border-blue-600"
-              />
-              <Button type="submit" size="sm" disabled={aiLoading}>
-                <Send className="h-3.5 w-3.5" />
-              </Button>
-            </form>
-          </div>
-        </div>
-      )}
       {/* Collapsible Live Backend Audit & Consent Trace Footer */}
       <div className="rounded-2xl border border-[#E7E5E4] bg-white overflow-hidden">
         <button
@@ -1182,6 +987,234 @@ export function LenderWorkbench({
           </div>
         )}
       </div>
+      </div>
+
+      {/* DOCKED NON-BLUR CREDIT ANALYST AI SIDE PANEL */}
+      {drawerOpen && (
+        <aside className="fixed inset-x-0 bottom-0 top-14 z-40 bg-white flex flex-col overflow-hidden lg:sticky lg:top-14 lg:z-auto lg:w-[380px] xl:w-[410px] lg:shrink-0 lg:h-[calc(100vh-4rem)] lg:rounded-2xl lg:border lg:border-stone-200 lg:shadow-sm">
+          <div className="px-4 py-3 border-b border-stone-200 flex items-center justify-between gap-2 shrink-0">
+            <div>
+              <div className="flex items-center gap-2">
+                <Sparkles className="h-4 w-4 text-blue-600" />
+                <h3 className="text-sm font-bold text-slate-900">
+                  Credit Analyst AI
+                </h3>
+              </div>
+              <div className="flex items-center gap-1.5 mt-1">
+                <Badge variant="outline" className="text-[10px]">
+                  <ShieldCheck className="h-3 w-3 text-emerald-600" />
+                  {providerBadge}
+                </Badge>
+                <Badge variant="teal" className="text-[10px] tabular-nums">
+                  {visibility.shared_count}/{visibility.total_scopes} shared
+                </Badge>
+              </div>
+            </div>
+            <button
+              type="button"
+              onClick={() => setDrawerOpen(false)}
+              title="Close Credit AI panel"
+              className="rounded-lg p-1.5 text-slate-400 hover:bg-stone-100 hover:text-slate-800 cursor-pointer"
+            >
+              <X className="h-4 w-4" />
+            </button>
+          </div>
+
+          <div className="px-3.5 py-2.5 border-b border-stone-200 bg-stone-50/70 shrink-0">
+            {aiMessages.length > 0 && (
+              <button
+                type="button"
+                onClick={() => setPromptsOpen((p) => !p)}
+                className="w-full flex items-center justify-between text-[11px] font-medium text-slate-600 hover:text-slate-900 cursor-pointer"
+              >
+                <span>Quick questions ({LENDER_PROMPTS.length})</span>
+                {promptsOpen ? (
+                  <ChevronUp className="h-3.5 w-3.5" />
+                ) : (
+                  <ChevronDown className="h-3.5 w-3.5" />
+                )}
+              </button>
+            )}
+            {(aiMessages.length === 0 || promptsOpen) && (
+              <div className={cn("space-y-1.5", aiMessages.length > 0 && "mt-2")}>
+                {LENDER_PROMPTS.map((q) => (
+                  <button
+                    key={q}
+                    type="button"
+                    onClick={() => {
+                      askLenderAI(q);
+                      setPromptsOpen(false);
+                    }}
+                    className="w-full text-left rounded-xl border border-[#E7E5E4] bg-white px-2.5 py-1.5 text-[11px] text-slate-700 hover:bg-blue-50 hover:border-blue-200 cursor-pointer"
+                  >
+                    {q}
+                  </button>
+                ))}
+              </div>
+            )}
+          </div>
+
+          <div className="flex-1 overflow-y-auto p-3.5 space-y-2.5">
+            {aiMessages.length === 0 && (
+              <div className="rounded-xl border border-dashed border-[#E7E5E4] p-5 text-center text-xs text-slate-500">
+                Ask an underwriting question or tap a prompt above. Charts and sliders stay interactive on the left.
+              </div>
+            )}
+
+            {aiMessages.map((m) => (
+              <div
+                key={m.id}
+                className={cn(
+                  "rounded-xl p-3 text-xs",
+                  m.role === "user"
+                    ? "ml-8 bg-slate-900 text-white"
+                    : "border border-[#E7E5E4] bg-white text-slate-800 space-y-2"
+                )}
+              >
+                {m.role === "assistant" ? (
+                  <MarkdownMessage content={m.content} />
+                ) : (
+                  <div className="whitespace-pre-wrap leading-relaxed">
+                    {m.content}
+                  </div>
+                )}
+                {m.ai && (
+                  <>
+                    {m.ai.key_metrics.length > 0 && (
+                      <div className="flex flex-wrap gap-1">
+                        {m.ai.key_metrics.map((km, idx) => (
+                          <Badge
+                            key={idx}
+                            variant={
+                              km.status === "good"
+                                ? "good"
+                                : km.status === "warn"
+                                ? "warn"
+                                : km.status === "risk"
+                                ? "risk"
+                                : "default"
+                            }
+                            className="tabular-nums"
+                          >
+                            {km.label}: {km.value}
+                          </Badge>
+                        ))}
+                      </div>
+                    )}
+                    {m.ai.recommended_action && (
+                      <div>
+                        {m.ai.recommended_action.type === "request_scope" ? (
+                          <Button
+                            size="sm"
+                            className="w-full"
+                            onClick={() =>
+                              requestScope(
+                                m.ai!.recommended_action!.target as ScopeId,
+                                `Requested via Credit AI: "${m.ai!.recommended_action!.label}"`
+                              )
+                            }
+                          >
+                            <Unlock className="h-3.5 w-3.5" />
+                            {m.ai.recommended_action.label}
+                          </Button>
+                        ) : (
+                          <Button
+                            variant="outline"
+                            size="sm"
+                            className="w-full"
+                            onClick={() =>
+                              addQuestion(m.ai!.recommended_action!.target)
+                            }
+                          >
+                            <Plus className="h-3.5 w-3.5" />
+                            {m.ai.recommended_action.label}
+                          </Button>
+                        )}
+                      </div>
+                    )}
+                    <div className="flex items-center justify-between pt-1 border-t border-stone-100 text-[10px] text-slate-500">
+                      {m.ai.citations.length > 0 ? (
+                        <button
+                          type="button"
+                          onClick={() =>
+                            setOpenSources((p) => ({ ...p, [m.id]: !p[m.id] }))
+                          }
+                          className="inline-flex items-center gap-1 font-medium text-blue-700 hover:underline cursor-pointer"
+                        >
+                          <FileText className="h-3 w-3" />
+                          Sources ({m.ai.citations.length})
+                        </button>
+                      ) : (
+                        <span>
+                          {m.ai.locked_scopes_triggered.length > 0
+                            ? "Consent Gated"
+                            : "Grounded"}
+                        </span>
+                      )}
+                      <span className="font-mono">{m.ai.model_used}</span>
+                    </div>
+                    {openSources[m.id] && m.ai.citations.length > 0 && (
+                      <div className="rounded-lg bg-stone-50 border border-[#E7E5E4] p-2 space-y-1.5">
+                        {m.ai.citations.map((c, ci) => (
+                          <div
+                            key={ci}
+                            className="flex items-center justify-between gap-2 text-[10px] text-slate-700"
+                          >
+                            <div className="flex items-center gap-1.5 min-w-0">
+                              <VoucherChip
+                                voucherNumber={c.voucher_number}
+                                onSelect={setSelectedVoucher}
+                                tone="blue"
+                              />
+                              <span className="font-mono text-slate-400 truncate">
+                                {c.date}
+                              </span>
+                            </div>
+                            <span className="font-semibold font-mono tabular-nums shrink-0">
+                              {c.amount}
+                            </span>
+                          </div>
+                        ))}
+                      </div>
+                    )}
+                  </>
+                )}
+              </div>
+            ))}
+
+            {staleChat && (
+              <div className="rounded-xl border border-blue-200 bg-blue-50 px-3 py-2 text-[11px] font-medium text-blue-900 text-center">
+                Data updated ({visibility.shared_count}/{visibility.total_scopes} shared) — ask again to refresh
+              </div>
+            )}
+
+            {aiLoading && (
+              <div className="rounded-xl border border-[#E7E5E4] bg-stone-50 p-3 text-xs text-slate-500">
+                Running scope-gated queries...
+              </div>
+            )}
+          </div>
+
+          <form
+            onSubmit={(e) => {
+              e.preventDefault();
+              askLenderAI(aiInput);
+            }}
+            className="p-3.5 border-t border-stone-200 flex items-center gap-2 shrink-0"
+          >
+            <input
+              type="text"
+              value={aiInput}
+              onChange={(e) => setAiInput(e.target.value)}
+              placeholder="Ask underwriting question..."
+              className="flex-1 rounded-xl border border-[#E7E5E4] bg-white px-3 py-2 text-xs outline-none focus:border-blue-600"
+            />
+            <Button type="submit" size="sm" disabled={aiLoading}>
+              <Send className="h-3.5 w-3.5" />
+            </Button>
+          </form>
+        </aside>
+      )}
 
       <VoucherInspectorDialog
         voucherNumber={selectedVoucher}
