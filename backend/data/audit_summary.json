@@ -1,0 +1,1898 @@
+{
+  "metadata": {
+    "company_name": "Shree Ganesh Polymers",
+    "first_voucher_date": "2025-12-01",
+    "last_voucher_date": "2026-11-29",
+    "as_of_date": "2026-11-30",
+    "months_count": 12,
+    "total_vouchers": 761,
+    "voucher_counts": {
+      "Payment": 171,
+      "Purchase": 96,
+      "Sales": 264,
+      "Receipt": 230
+    }
+  },
+  "integrity": {
+    "opening_trial_balance_sum": 1400000.0,
+    "closing_trial_balance_sum": 1400000.12,
+    "rounding_diff_vouchers_count": 16,
+    "rounding_diff_vouchers": [
+      {
+        "voucher_number": "SGP/2512/0001",
+        "date": "2025-12-06",
+        "vchtype": "Sales",
+        "net_sum": "0.01",
+        "narration": ""
+      },
+      {
+        "voucher_number": "PY-0029",
+        "date": "2026-01-20",
+        "vchtype": "Payment",
+        "net_sum": "0.01",
+        "narration": "GST for 2025-12"
+      },
+      {
+        "voucher_number": "SGP/2602/0047",
+        "date": "2026-02-24",
+        "vchtype": "Sales",
+        "net_sum": "0.01",
+        "narration": ""
+      },
+      {
+        "voucher_number": "PY-0059",
+        "date": "2026-03-20",
+        "vchtype": "Payment",
+        "net_sum": "0.01",
+        "narration": "GST for 2026-02"
+      },
+      {
+        "voucher_number": "SGP/2605/0111",
+        "date": "2026-05-05",
+        "vchtype": "Sales",
+        "net_sum": "0.01",
+        "narration": ""
+      },
+      {
+        "voucher_number": "SGP/2605/0113",
+        "date": "2026-05-21",
+        "vchtype": "Sales",
+        "net_sum": "0.01",
+        "narration": ""
+      },
+      {
+        "voucher_number": "SGP/2606/0135",
+        "date": "2026-06-22",
+        "vchtype": "Sales",
+        "net_sum": "0.01",
+        "narration": ""
+      },
+      {
+        "voucher_number": "SGP/2607/0155",
+        "date": "2026-07-04",
+        "vchtype": "Sales",
+        "net_sum": "0.01",
+        "narration": ""
+      },
+      {
+        "voucher_number": "PY-0119",
+        "date": "2026-07-20",
+        "vchtype": "Payment",
+        "net_sum": "-0.01",
+        "narration": "GST for 2026-06"
+      },
+      {
+        "voucher_number": "SGP/2607/0157",
+        "date": "2026-07-25",
+        "vchtype": "Sales",
+        "net_sum": "0.01",
+        "narration": ""
+      },
+      {
+        "voucher_number": "SGP/2608/0177",
+        "date": "2026-08-05",
+        "vchtype": "Sales",
+        "net_sum": "-0.01",
+        "narration": ""
+      },
+      {
+        "voucher_number": "SGP/2608/0179",
+        "date": "2026-08-20",
+        "vchtype": "Sales",
+        "net_sum": "0.01",
+        "narration": ""
+      },
+      {
+        "voucher_number": "SGP/2609/0199",
+        "date": "2026-09-07",
+        "vchtype": "Sales",
+        "net_sum": "0.01",
+        "narration": ""
+      },
+      {
+        "voucher_number": "PY-0164",
+        "date": "2026-10-20",
+        "vchtype": "Payment",
+        "net_sum": "0.01",
+        "narration": "GST for 2026-09"
+      },
+      {
+        "voucher_number": "SGP/2610/0223",
+        "date": "2026-10-21",
+        "vchtype": "Sales",
+        "net_sum": "0.01",
+        "narration": ""
+      },
+      {
+        "voucher_number": "PY-0171",
+        "date": "2026-11-20",
+        "vchtype": "Payment",
+        "net_sum": "0.01",
+        "narration": "GST for 2026-10"
+      }
+    ],
+    "unmatched_agst_refs_count": 0,
+    "debtor_ledger_vs_bills_diff": 0.0,
+    "creditor_ledger_vs_bills_diff": 0.0,
+    "anomalies": []
+  },
+  "masters": {
+    "opening_bank": 2450000.0,
+    "opening_cash": 48000.0,
+    "opening_liquidity": 2498000.0,
+    "opening_term_loan": 2800000.0,
+    "opening_capital": 6200000.0,
+    "opening_fixed_assets": 5102000.0,
+    "opening_stock_value": 3058600.0,
+    "closing_bank": 6690694.35,
+    "closing_cash": 48000.0,
+    "closing_liquidity": 6738694.35,
+    "open_accounts_payable": 3512029.28,
+    "pending_nov_gst_payable": 486147.96,
+    "net_free_cash": 2740517.11,
+    "avg_monthly_cash_burn": 5213662.17,
+    "closing_stock_value": 3338190.0,
+    "output_gst_ledger_balance": 6689376.84,
+    "input_gst_ledger_balance": 6203228.76
+  },
+  "annual_totals": {
+    "taxable_sales": 65578062.5,
+    "output_gst": 11804051.34,
+    "gross_sales": 77382113.75,
+    "raw_material_purchases": 34462382.0,
+    "input_gst": 6203228.76,
+    "direct_expenses": 9833356.0,
+    "wages": 4553364.0,
+    "power_fuel": 5279992.0,
+    "indirect_expenses_ex_interest": 8889908.0,
+    "salaries": 5061795.0,
+    "factory_rent": 1800000.0,
+    "freight_outward": 1332893.0,
+    "repairs_maintenance": 695220.0,
+    "ebitda": 12392416.5,
+    "ebitda_purchases_basis": 12392416.5,
+    "ebitda_inventory_adjusted": 12672006.5,
+    "ebitda_margin_pct": 18.9,
+    "interest_term_loan": 252426.0,
+    "net_profit_before_dep": 12139990.5,
+    "loan_principal_repaid": 1320000.0,
+    "cash_receipts": 66804640.36,
+    "cash_payments": 62563946.01,
+    "gst_paid": 5114674.5,
+    "avg_monthly_ebitda": 1032701.38,
+    "min_monthly_ebitda": 785291.0,
+    "avg_monthly_op_cash_before_debt": 484426.7,
+    "min_monthly_op_cash_before_debt": -1271734.8
+  },
+  "monthly_pnl_cashflow": [
+    {
+      "month": "2025-12",
+      "taxable_sales": 5259502.5,
+      "output_gst": 946710.46,
+      "gross_sales": 6206212.95,
+      "raw_material_purchases": 2762558.0,
+      "input_gst": 497260.44,
+      "gross_purchases": 3259818.44,
+      "wages": 362309.0,
+      "power_fuel": 404731.0,
+      "direct_expenses": 767040.0,
+      "salaries": 428200.0,
+      "factory_rent": 150000.0,
+      "freight_outward": 107572.0,
+      "repairs_maintenance": 36562.0,
+      "indirect_expenses_ex_interest": 722334.0,
+      "interest_term_loan": 26833.0,
+      "loan_principal_repaid": 110000.0,
+      "ebitda": 1007570.5,
+      "ebitda_margin_pct": 19.16,
+      "net_profit_before_dep": 980737.5,
+      "cash_receipts": 217639.2,
+      "cash_payments": 1626207.0,
+      "supplier_payments": 0.0,
+      "gst_paid": 0.0,
+      "operating_cash_before_debt": -1271734.8,
+      "net_cash_flow": -1408567.8,
+      "ending_bank_plus_cash": 1089432.2
+    },
+    {
+      "month": "2026-01",
+      "taxable_sales": 5380049.0,
+      "output_gst": 968408.82,
+      "gross_sales": 6348457.82,
+      "raw_material_purchases": 2811382.0,
+      "input_gst": 506048.76,
+      "gross_purchases": 3317430.76,
+      "wages": 373922.0,
+      "power_fuel": 448756.0,
+      "direct_expenses": 822678.0,
+      "salaries": 429815.0,
+      "factory_rent": 150000.0,
+      "freight_outward": 110834.0,
+      "repairs_maintenance": 50122.0,
+      "indirect_expenses_ex_interest": 740771.0,
+      "interest_term_loan": 25779.0,
+      "loan_principal_repaid": 110000.0,
+      "ebitda": 1005218.0,
+      "ebitda_margin_pct": 18.68,
+      "net_profit_before_dep": 979439.0,
+      "cash_receipts": 4404806.07,
+      "cash_payments": 5408496.45,
+      "supplier_payments": 3259818.44,
+      "gst_paid": 449450.0,
+      "operating_cash_before_debt": -867911.38,
+      "net_cash_flow": -1003690.38,
+      "ending_bank_plus_cash": 85741.82
+    },
+    {
+      "month": "2026-02",
+      "taxable_sales": 5628863.5,
+      "output_gst": 1013195.44,
+      "gross_sales": 6642058.93,
+      "raw_material_purchases": 2968562.0,
+      "input_gst": 534341.16,
+      "gross_purchases": 3502903.16,
+      "wages": 386848.0,
+      "power_fuel": 468031.0,
+      "direct_expenses": 854879.0,
+      "salaries": 427110.0,
+      "factory_rent": 150000.0,
+      "freight_outward": 123384.0,
+      "repairs_maintenance": 84589.0,
+      "indirect_expenses_ex_interest": 785083.0,
+      "interest_term_loan": 24725.0,
+      "loan_principal_repaid": 110000.0,
+      "ebitda": 1020339.5,
+      "ebitda_margin_pct": 18.13,
+      "net_profit_before_dep": 995614.5,
+      "cash_receipts": 6480943.5,
+      "cash_payments": 5554477.82,
+      "supplier_payments": 3317430.76,
+      "gst_paid": 462360.06,
+      "operating_cash_before_debt": 1061190.68,
+      "net_cash_flow": 926465.68,
+      "ending_bank_plus_cash": 1012207.5
+    },
+    {
+      "month": "2026-03",
+      "taxable_sales": 6099116.0,
+      "output_gst": 1097840.88,
+      "gross_sales": 7196956.88,
+      "raw_material_purchases": 3194002.0,
+      "input_gst": 574920.36,
+      "gross_purchases": 3768922.36,
+      "wages": 412415.0,
+      "power_fuel": 488416.0,
+      "direct_expenses": 900831.0,
+      "salaries": 424362.0,
+      "factory_rent": 150000.0,
+      "freight_outward": 116340.0,
+      "repairs_maintenance": 48311.0,
+      "indirect_expenses_ex_interest": 739013.0,
+      "interest_term_loan": 23671.0,
+      "loan_principal_repaid": 110000.0,
+      "ebitda": 1265270.0,
+      "ebitda_margin_pct": 20.75,
+      "net_profit_before_dep": 1241599.0,
+      "cash_receipts": 5659310.68,
+      "cash_payments": 5755272.43,
+      "supplier_payments": 3502903.16,
+      "gst_paid": 478854.26,
+      "operating_cash_before_debt": 37709.25,
+      "net_cash_flow": -95961.75,
+      "ending_bank_plus_cash": 916245.75
+    },
+    {
+      "month": "2026-04",
+      "taxable_sales": 5577206.0,
+      "output_gst": 1003897.08,
+      "gross_sales": 6581103.08,
+      "raw_material_purchases": 2934478.0,
+      "input_gst": 528206.04,
+      "gross_purchases": 3462684.04,
+      "wages": 380668.0,
+      "power_fuel": 430867.0,
+      "direct_expenses": 811535.0,
+      "salaries": 412481.0,
+      "factory_rent": 150000.0,
+      "freight_outward": 108586.0,
+      "repairs_maintenance": 41084.0,
+      "indirect_expenses_ex_interest": 712151.0,
+      "interest_term_loan": 22617.0,
+      "loan_principal_repaid": 110000.0,
+      "ebitda": 1119042.0,
+      "ebitda_margin_pct": 20.06,
+      "net_profit_before_dep": 1096425.0,
+      "cash_receipts": 7599774.07,
+      "cash_payments": 5948145.88,
+      "supplier_payments": 3768922.36,
+      "gst_paid": 522920.52,
+      "operating_cash_before_debt": 1784245.19,
+      "net_cash_flow": 1651628.19,
+      "ending_bank_plus_cash": 2567873.94
+    },
+    {
+      "month": "2026-05",
+      "taxable_sales": 5327640.0,
+      "output_gst": 958975.22,
+      "gross_sales": 6286615.2,
+      "raw_material_purchases": 2751524.0,
+      "input_gst": 495274.32,
+      "gross_purchases": 3246798.32,
+      "wages": 374393.0,
+      "power_fuel": 427472.0,
+      "direct_expenses": 801865.0,
+      "salaries": 414550.0,
+      "factory_rent": 150000.0,
+      "freight_outward": 108294.0,
+      "repairs_maintenance": 41845.0,
+      "indirect_expenses_ex_interest": 714689.0,
+      "interest_term_loan": 21563.0,
+      "loan_principal_repaid": 110000.0,
+      "ebitda": 1059562.0,
+      "ebitda_margin_pct": 19.89,
+      "net_profit_before_dep": 1037999.0,
+      "cash_receipts": 6479194.74,
+      "cash_payments": 5586492.08,
+      "supplier_payments": 3462684.04,
+      "gst_paid": 475691.04,
+      "operating_cash_before_debt": 1024265.66,
+      "net_cash_flow": 892702.66,
+      "ending_bank_plus_cash": 3460576.6
+    },
+    {
+      "month": "2026-06",
+      "taxable_sales": 4676652.5,
+      "output_gst": 841797.46,
+      "gross_sales": 5518449.95,
+      "raw_material_purchases": 2455140.0,
+      "input_gst": 441925.2,
+      "gross_purchases": 2897065.2,
+      "wages": 331497.0,
+      "power_fuel": 381838.0,
+      "direct_expenses": 713335.0,
+      "salaries": 411700.0,
+      "factory_rent": 150000.0,
+      "freight_outward": 91124.0,
+      "repairs_maintenance": 63360.0,
+      "indirect_expenses_ex_interest": 716184.0,
+      "interest_term_loan": 20508.0,
+      "loan_principal_repaid": 110000.0,
+      "ebitda": 791993.5,
+      "ebitda_margin_pct": 16.94,
+      "net_profit_before_dep": 771485.5,
+      "cash_receipts": 7927700.79,
+      "cash_payments": 5270526.2,
+      "supplier_payments": 3246798.32,
+      "gst_paid": 463700.88,
+      "operating_cash_before_debt": 2787682.59,
+      "net_cash_flow": 2657174.59,
+      "ending_bank_plus_cash": 6117751.19
+    },
+    {
+      "month": "2026-07",
+      "taxable_sales": 4751200.0,
+      "output_gst": 855216.02,
+      "gross_sales": 5606416.0,
+      "raw_material_purchases": 2498780.0,
+      "input_gst": 449780.4,
+      "gross_purchases": 2948560.4,
+      "wages": 345133.0,
+      "power_fuel": 369724.0,
+      "direct_expenses": 714857.0,
+      "salaries": 424364.0,
+      "factory_rent": 150000.0,
+      "freight_outward": 109077.0,
+      "repairs_maintenance": 68831.0,
+      "indirect_expenses_ex_interest": 752272.0,
+      "interest_term_loan": 19454.0,
+      "loan_principal_repaid": 110000.0,
+      "ebitda": 785291.0,
+      "ebitda_margin_pct": 16.53,
+      "net_profit_before_dep": 765837.0,
+      "cash_receipts": 4521113.95,
+      "cash_payments": 4239281.25,
+      "supplier_payments": 2242826.0,
+      "gst_paid": 399872.26,
+      "operating_cash_before_debt": 411286.7,
+      "net_cash_flow": 281832.7,
+      "ending_bank_plus_cash": 6399583.89
+    },
+    {
+      "month": "2026-08",
+      "taxable_sales": 5414477.0,
+      "output_gst": 974605.86,
+      "gross_sales": 6389082.86,
+      "raw_material_purchases": 2887384.0,
+      "input_gst": 519729.12,
+      "gross_purchases": 3407113.12,
+      "wages": 373625.0,
+      "power_fuel": 411729.0,
+      "direct_expenses": 785354.0,
+      "salaries": 427411.0,
+      "factory_rent": 150000.0,
+      "freight_outward": 104480.0,
+      "repairs_maintenance": 79627.0,
+      "indirect_expenses_ex_interest": 761518.0,
+      "interest_term_loan": 18400.0,
+      "loan_principal_repaid": 110000.0,
+      "ebitda": 980221.0,
+      "ebitda_margin_pct": 18.1,
+      "net_profit_before_dep": 961821.0,
+      "cash_receipts": 6086969.82,
+      "cash_payments": 5683507.2,
+      "supplier_payments": 3602799.6,
+      "gst_paid": 405435.6,
+      "operating_cash_before_debt": 531862.62,
+      "net_cash_flow": 403462.62,
+      "ending_bank_plus_cash": 6803046.51
+    },
+    {
+      "month": "2026-09",
+      "taxable_sales": 5636097.5,
+      "output_gst": 1014497.56,
+      "gross_sales": 6650595.05,
+      "raw_material_purchases": 2934110.0,
+      "input_gst": 528139.8,
+      "gross_purchases": 3462249.8,
+      "wages": 390712.0,
+      "power_fuel": 450540.0,
+      "direct_expenses": 841252.0,
+      "salaries": 416781.0,
+      "factory_rent": 150000.0,
+      "freight_outward": 124740.0,
+      "repairs_maintenance": 75684.0,
+      "indirect_expenses_ex_interest": 767205.0,
+      "interest_term_loan": 17346.0,
+      "loan_principal_repaid": 110000.0,
+      "ebitda": 1093530.5,
+      "ebitda_margin_pct": 19.4,
+      "net_profit_before_dep": 1076184.5,
+      "cash_receipts": 6424726.53,
+      "cash_payments": 5597792.86,
+      "supplier_payments": 3407113.12,
+      "gst_paid": 454876.74,
+      "operating_cash_before_debt": 954279.67,
+      "net_cash_flow": 826933.67,
+      "ending_bank_plus_cash": 7629980.18
+    },
+    {
+      "month": "2026-10",
+      "taxable_sales": 6150140.5,
+      "output_gst": 1107025.3,
+      "gross_sales": 7257165.79,
+      "raw_material_purchases": 3288166.0,
+      "input_gst": 591869.88,
+      "gross_purchases": 3880035.88,
+      "wages": 438019.0,
+      "power_fuel": 524830.0,
+      "direct_expenses": 962849.0,
+      "salaries": 416808.0,
+      "factory_rent": 150000.0,
+      "freight_outward": 120339.0,
+      "repairs_maintenance": 41226.0,
+      "indirect_expenses_ex_interest": 728373.0,
+      "interest_term_loan": 16292.0,
+      "loan_principal_repaid": 110000.0,
+      "ebitda": 1170752.5,
+      "ebitda_margin_pct": 19.04,
+      "net_profit_before_dep": 1154460.5,
+      "cash_receipts": 6027468.91,
+      "cash_payments": 5766121.55,
+      "supplier_payments": 3462249.8,
+      "gst_paid": 486357.74,
+      "operating_cash_before_debt": 387639.36,
+      "net_cash_flow": 261347.36,
+      "ending_bank_plus_cash": 7891327.54
+    },
+    {
+      "month": "2026-11",
+      "taxable_sales": 5677118.0,
+      "output_gst": 1021881.24,
+      "gross_sales": 6698999.24,
+      "raw_material_purchases": 2976296.0,
+      "input_gst": 535733.28,
+      "gross_purchases": 3512029.28,
+      "wages": 383823.0,
+      "power_fuel": 473058.0,
+      "direct_expenses": 856881.0,
+      "salaries": 428213.0,
+      "factory_rent": 150000.0,
+      "freight_outward": 108123.0,
+      "repairs_maintenance": 63979.0,
+      "indirect_expenses_ex_interest": 750315.0,
+      "interest_term_loan": 15238.0,
+      "loan_principal_repaid": 110000.0,
+      "ebitda": 1093626.0,
+      "ebitda_margin_pct": 19.26,
+      "net_profit_before_dep": 1078388.0,
+      "cash_receipts": 4974992.1,
+      "cash_payments": 6127625.29,
+      "supplier_payments": 3880035.88,
+      "gst_paid": 515155.4,
+      "operating_cash_before_debt": -1027395.19,
+      "net_cash_flow": -1152633.19,
+      "ending_bank_plus_cash": 6738694.35
+    }
+  ],
+  "june_july_dip": {
+    "pre_dip_avg_taxable_sales": 5545396.17,
+    "dip_avg_taxable_sales": 4713926.25,
+    "post_dip_avg_taxable_sales": 5719458.25,
+    "pre_dip_avg_ebitda": 1079500.33,
+    "dip_avg_ebitda": 788642.25,
+    "post_dip_avg_ebitda": 1084532.5,
+    "customer_breakdown": [
+      {
+        "customer": "Ashoka Auto Components Pvt Ltd",
+        "total_sales_12m": 14427015.5,
+        "pre_dip_monthly_avg": 1227804.33,
+        "jun_2026": 1008286.5,
+        "jul_2026": 1035377.0,
+        "jun_jul_avg": 1021831.75,
+        "post_dip_monthly_avg": 1254131.5,
+        "dip_vs_pre_pct": -16.78
+      },
+      {
+        "customer": "Deccan Engineering Works",
+        "total_sales_12m": 9840884.0,
+        "pre_dip_monthly_avg": 829524.0,
+        "jun_2026": 731552.0,
+        "jul_2026": 694042.0,
+        "jun_jul_avg": 712797.0,
+        "post_dip_monthly_avg": 859536.5,
+        "dip_vs_pre_pct": -14.07
+      },
+      {
+        "customer": "Meridian Packaging LLP",
+        "total_sales_12m": 7159665.0,
+        "pre_dip_monthly_avg": 614316.67,
+        "jun_2026": 500540.0,
+        "jul_2026": 502860.0,
+        "jun_jul_avg": 501700.0,
+        "post_dip_monthly_avg": 617591.25,
+        "dip_vs_pre_pct": -18.33
+      },
+      {
+        "customer": "Sunrise Agro Equipment",
+        "total_sales_12m": 5199196.0,
+        "pre_dip_monthly_avg": 445873.0,
+        "jun_2026": 362018.0,
+        "jul_2026": 376712.0,
+        "jun_jul_avg": 369365.0,
+        "post_dip_monthly_avg": 446307.0,
+        "dip_vs_pre_pct": -17.16
+      },
+      {
+        "customer": "Bharat Rail Fabrication",
+        "total_sales_12m": 4704432.0,
+        "pre_dip_monthly_avg": 405568.0,
+        "jun_2026": 300456.0,
+        "jul_2026": 343512.0,
+        "jun_jul_avg": 321984.0,
+        "post_dip_monthly_avg": 406764.0,
+        "dip_vs_pre_pct": -20.61
+      },
+      {
+        "customer": "Kaveri Pumps Pvt Ltd",
+        "total_sales_12m": 4531332.0,
+        "pre_dip_monthly_avg": 382467.67,
+        "jun_2026": 299336.0,
+        "jul_2026": 306776.0,
+        "jun_jul_avg": 303056.0,
+        "post_dip_monthly_avg": 407603.5,
+        "dip_vs_pre_pct": -20.76
+      },
+      {
+        "customer": "Nordwind Appliances India",
+        "total_sales_12m": 3923040.0,
+        "pre_dip_monthly_avg": 333388.0,
+        "jun_2026": 300216.0,
+        "jul_2026": 290016.0,
+        "jun_jul_avg": 295116.0,
+        "post_dip_monthly_avg": 333120.0,
+        "dip_vs_pre_pct": -11.48
+      },
+      {
+        "customer": "Vimal Electricals",
+        "total_sales_12m": 3351768.0,
+        "pre_dip_monthly_avg": 276560.0,
+        "jun_2026": 232968.0,
+        "jul_2026": 253176.0,
+        "jun_jul_avg": 243072.0,
+        "post_dip_monthly_avg": 301566.0,
+        "dip_vs_pre_pct": -12.11
+      },
+      {
+        "customer": "Prakash Home Products",
+        "total_sales_12m": 3310640.0,
+        "pre_dip_monthly_avg": 278714.17,
+        "jun_2026": 250850.0,
+        "jul_2026": 266510.0,
+        "jun_jul_avg": 258680.0,
+        "post_dip_monthly_avg": 280248.75,
+        "dip_vs_pre_pct": -7.19
+      },
+      {
+        "customer": "Indus Medical Devices",
+        "total_sales_12m": 3294162.0,
+        "pre_dip_monthly_avg": 274752.0,
+        "jun_2026": 243792.0,
+        "jul_2026": 268578.0,
+        "jun_jul_avg": 256185.0,
+        "post_dip_monthly_avg": 283320.0,
+        "dip_vs_pre_pct": -6.76
+      },
+      {
+        "customer": "Orbit Toys Pvt Ltd",
+        "total_sales_12m": 3260438.0,
+        "pre_dip_monthly_avg": 260426.67,
+        "jun_2026": 247988.0,
+        "jul_2026": 232826.0,
+        "jun_jul_avg": 240407.0,
+        "post_dip_monthly_avg": 304266.0,
+        "dip_vs_pre_pct": -7.69
+      },
+      {
+        "customer": "Sai Krupa Traders",
+        "total_sales_12m": 2575490.0,
+        "pre_dip_monthly_avg": 216001.67,
+        "jun_2026": 198650.0,
+        "jul_2026": 180815.0,
+        "jun_jul_avg": 189732.5,
+        "post_dip_monthly_avg": 225003.75,
+        "dip_vs_pre_pct": -12.16
+      }
+    ],
+    "sku_breakdown": [
+      {
+        "stock_item": "Battery cover (PP)",
+        "unit_rates_observed": [
+          38.0
+        ],
+        "pre_dip_avg_qty": 18094.17,
+        "jun_jul_avg_qty": 16542.0,
+        "post_dip_avg_qty": 19087.5,
+        "qty_change_pct": -8.58,
+        "pre_dip_avg_amt": 687578.33,
+        "jun_jul_avg_amt": 628596.0
+      },
+      {
+        "stock_item": "Crate 20L (HDPE)",
+        "unit_rates_observed": [
+          145.0
+        ],
+        "pre_dip_avg_qty": 7648.5,
+        "jun_jul_avg_qty": 6552.5,
+        "post_dip_avg_qty": 7743.75,
+        "qty_change_pct": -14.33,
+        "pre_dip_avg_amt": 1109032.5,
+        "jun_jul_avg_amt": 950112.5
+      },
+      {
+        "stock_item": "Door trim clip (PP)",
+        "unit_rates_observed": [
+          6.5
+        ],
+        "pre_dip_avg_qty": 123177.33,
+        "jun_jul_avg_qty": 97483.5,
+        "post_dip_avg_qty": 128165.0,
+        "qty_change_pct": -20.86,
+        "pre_dip_avg_amt": 800652.67,
+        "jun_jul_avg_amt": 633642.75
+      },
+      {
+        "stock_item": "Fan blade 300mm (ABS)",
+        "unit_rates_observed": [
+          62.0
+        ],
+        "pre_dip_avg_qty": 17694.33,
+        "jun_jul_avg_qty": 14819.0,
+        "post_dip_avg_qty": 18280.5,
+        "qty_change_pct": -16.25,
+        "pre_dip_avg_amt": 1097048.67,
+        "jun_jul_avg_amt": 918778.0
+      },
+      {
+        "stock_item": "Medical tray (PP)",
+        "unit_rates_observed": [
+          18.0
+        ],
+        "pre_dip_avg_qty": 15264.0,
+        "jun_jul_avg_qty": 14232.5,
+        "post_dip_avg_qty": 15740.0,
+        "qty_change_pct": -6.76,
+        "pre_dip_avg_amt": 274752.0,
+        "jun_jul_avg_amt": 256185.0
+      },
+      {
+        "stock_item": "Switch housing (PC)",
+        "unit_rates_observed": [
+          24.0
+        ],
+        "pre_dip_avg_qty": 65680.5,
+        "jun_jul_avg_qty": 55275.5,
+        "post_dip_avg_qty": 67562.75,
+        "qty_change_pct": -15.84,
+        "pre_dip_avg_amt": 1576332.0,
+        "jun_jul_avg_amt": 1326612.0
+      }
+    ]
+  },
+  "receivables_aging": {
+    "as_of_date": "2026-11-30",
+    "total_open_receivables": 10577473.39,
+    "buckets": {
+      "0-30": 6451075.34,
+      "31-60": 2890130.93,
+      "61-90": 501511.8,
+      "90+": 734755.32
+    },
+    "top3_revenue_share_pct": 47.93,
+    "top5_revenue_share_pct": 63.03,
+    "revenue_hhi": 1143.3,
+    "top3_receivables_share_pct": 60.96,
+    "customers": [
+      {
+        "customer": "Ashoka Auto Components Pvt Ltd",
+        "taxable_sales_12m": 14427015.5,
+        "revenue_share_pct": 22.0,
+        "open_receivables": 2555159.61,
+        "receivables_share_pct": 24.16,
+        "buckets": {
+          "0-30": 1525874.52,
+          "31-60": 1029285.09,
+          "61-90": 0.0,
+          "90+": 0.0
+        },
+        "max_open_age_days": 44,
+        "avg_dso_paid_days": 42.9,
+        "h1_dso_days": 42.56,
+        "h2_dso_days": 43.38,
+        "dso_drift_days": 0.83,
+        "open_invoice_count": 5,
+        "open_invoices": [
+          {
+            "invoice_number": "SGP/2610/0222",
+            "date": "2026-10-17",
+            "original_amount": 505032.92,
+            "settled_amount": 0.0,
+            "open_amount": 505032.92,
+            "age_days": 44,
+            "bucket": "31-60"
+          },
+          {
+            "invoice_number": "SGP/2610/0223",
+            "date": "2026-10-21",
+            "original_amount": 524252.17,
+            "settled_amount": 0.0,
+            "open_amount": 524252.17,
+            "age_days": 40,
+            "bucket": "31-60"
+          },
+          {
+            "invoice_number": "SGP/2611/0243",
+            "date": "2026-11-07",
+            "original_amount": 474098.04,
+            "settled_amount": 0.0,
+            "open_amount": 474098.04,
+            "age_days": 23,
+            "bucket": "0-30"
+          },
+          {
+            "invoice_number": "SGP/2611/0244",
+            "date": "2026-11-17",
+            "original_amount": 543102.08,
+            "settled_amount": 0.0,
+            "open_amount": 543102.08,
+            "age_days": 13,
+            "bucket": "0-30"
+          },
+          {
+            "invoice_number": "SGP/2611/0245",
+            "date": "2026-11-23",
+            "original_amount": 508674.4,
+            "settled_amount": 0.0,
+            "open_amount": 508674.4,
+            "age_days": 7,
+            "bucket": "0-30"
+          }
+        ]
+      },
+      {
+        "customer": "Sunrise Agro Equipment",
+        "taxable_sales_12m": 5199196.0,
+        "revenue_share_pct": 7.93,
+        "open_receivables": 2106569.04,
+        "receivables_share_pct": 19.92,
+        "buckets": {
+          "0-30": 524923.0,
+          "31-60": 554918.6,
+          "61-90": 501511.8,
+          "90+": 525215.64
+        },
+        "max_open_age_days": 115,
+        "avg_dso_paid_days": 49.75,
+        "h1_dso_days": 49.92,
+        "h2_dso_days": 49.25,
+        "dso_drift_days": -0.67,
+        "open_invoice_count": 8,
+        "open_invoices": [
+          {
+            "invoice_number": "SGP/2608/0186",
+            "date": "2026-08-07",
+            "original_amount": 260595.92,
+            "settled_amount": 0.0,
+            "open_amount": 260595.92,
+            "age_days": 115,
+            "bucket": "90+"
+          },
+          {
+            "invoice_number": "SGP/2608/0187",
+            "date": "2026-08-17",
+            "original_amount": 264619.72,
+            "settled_amount": 0.0,
+            "open_amount": 264619.72,
+            "age_days": 105,
+            "bucket": "90+"
+          },
+          {
+            "invoice_number": "SGP/2609/0208",
+            "date": "2026-09-07",
+            "original_amount": 243110.68,
+            "settled_amount": 0.0,
+            "open_amount": 243110.68,
+            "age_days": 84,
+            "bucket": "61-90"
+          },
+          {
+            "invoice_number": "SGP/2609/0209",
+            "date": "2026-09-21",
+            "original_amount": 258401.12,
+            "settled_amount": 0.0,
+            "open_amount": 258401.12,
+            "age_days": 70,
+            "bucket": "61-90"
+          },
+          {
+            "invoice_number": "SGP/2610/0230",
+            "date": "2026-10-07",
+            "original_amount": 287226.16,
+            "settled_amount": 0.0,
+            "open_amount": 287226.16,
+            "age_days": 54,
+            "bucket": "31-60"
+          },
+          {
+            "invoice_number": "SGP/2610/0231",
+            "date": "2026-10-19",
+            "original_amount": 267692.44,
+            "settled_amount": 0.0,
+            "open_amount": 267692.44,
+            "age_days": 42,
+            "bucket": "31-60"
+          },
+          {
+            "invoice_number": "SGP/2611/0252",
+            "date": "2026-11-03",
+            "original_amount": 240330.6,
+            "settled_amount": 0.0,
+            "open_amount": 240330.6,
+            "age_days": 27,
+            "bucket": "0-30"
+          },
+          {
+            "invoice_number": "SGP/2611/0253",
+            "date": "2026-11-18",
+            "original_amount": 284592.4,
+            "settled_amount": 0.0,
+            "open_amount": 284592.4,
+            "age_days": 12,
+            "bucket": "0-30"
+          }
+        ]
+      },
+      {
+        "customer": "Deccan Engineering Works",
+        "taxable_sales_12m": 9840884.0,
+        "revenue_share_pct": 15.01,
+        "open_receivables": 1785469.8,
+        "receivables_share_pct": 16.88,
+        "buckets": {
+          "0-30": 1015484.4,
+          "31-60": 769985.4,
+          "61-90": 0.0,
+          "90+": 0.0
+        },
+        "max_open_age_days": 49,
+        "avg_dso_paid_days": 45.84,
+        "h1_dso_days": 45.72,
+        "h2_dso_days": 46.0,
+        "dso_drift_days": 0.28,
+        "open_invoice_count": 5,
+        "open_invoices": [
+          {
+            "invoice_number": "SGP/2610/0225",
+            "date": "2026-10-12",
+            "original_amount": 386504.28,
+            "settled_amount": 0.0,
+            "open_amount": 386504.28,
+            "age_days": 49,
+            "bucket": "31-60"
+          },
+          {
+            "invoice_number": "SGP/2610/0226",
+            "date": "2026-10-23",
+            "original_amount": 383481.12,
+            "settled_amount": 0.0,
+            "open_amount": 383481.12,
+            "age_days": 38,
+            "bucket": "31-60"
+          },
+          {
+            "invoice_number": "SGP/2611/0246",
+            "date": "2026-11-09",
+            "original_amount": 364308.48,
+            "settled_amount": 0.0,
+            "open_amount": 364308.48,
+            "age_days": 21,
+            "bucket": "0-30"
+          },
+          {
+            "invoice_number": "SGP/2611/0247",
+            "date": "2026-11-12",
+            "original_amount": 298931.76,
+            "settled_amount": 0.0,
+            "open_amount": 298931.76,
+            "age_days": 18,
+            "bucket": "0-30"
+          },
+          {
+            "invoice_number": "SGP/2611/0248",
+            "date": "2026-11-23",
+            "original_amount": 352244.16,
+            "settled_amount": 0.0,
+            "open_amount": 352244.16,
+            "age_days": 7,
+            "bucket": "0-30"
+          }
+        ]
+      },
+      {
+        "customer": "Bharat Rail Fabrication",
+        "taxable_sales_12m": 4704432.0,
+        "revenue_share_pct": 7.17,
+        "open_receivables": 980580.0,
+        "receivables_share_pct": 9.27,
+        "buckets": {
+          "0-30": 505936.8,
+          "31-60": 265103.52,
+          "61-90": 0.0,
+          "90+": 209539.68
+        },
+        "max_open_age_days": 119,
+        "avg_dso_paid_days": 47.25,
+        "h1_dso_days": 47.25,
+        "h2_dso_days": 47.25,
+        "dso_drift_days": 0.0,
+        "open_invoice_count": 4,
+        "open_invoices": [
+          {
+            "invoice_number": "SGP/2608/0188",
+            "date": "2026-08-03",
+            "original_amount": 209539.68,
+            "settled_amount": 0.0,
+            "open_amount": 209539.68,
+            "age_days": 119,
+            "bucket": "90+"
+          },
+          {
+            "invoice_number": "SGP/2610/0233",
+            "date": "2026-10-17",
+            "original_amount": 265103.52,
+            "settled_amount": 0.0,
+            "open_amount": 265103.52,
+            "age_days": 44,
+            "bucket": "31-60"
+          },
+          {
+            "invoice_number": "SGP/2611/0254",
+            "date": "2026-11-05",
+            "original_amount": 256097.76,
+            "settled_amount": 0.0,
+            "open_amount": 256097.76,
+            "age_days": 25,
+            "bucket": "0-30"
+          },
+          {
+            "invoice_number": "SGP/2611/0255",
+            "date": "2026-11-16",
+            "original_amount": 249839.04,
+            "settled_amount": 0.0,
+            "open_amount": 249839.04,
+            "age_days": 14,
+            "bucket": "0-30"
+          }
+        ]
+      },
+      {
+        "customer": "Kaveri Pumps Pvt Ltd",
+        "taxable_sales_12m": 4531332.0,
+        "revenue_share_pct": 6.91,
+        "open_receivables": 752011.64,
+        "receivables_share_pct": 7.11,
+        "buckets": {
+          "0-30": 481173.32,
+          "31-60": 270838.32,
+          "61-90": 0.0,
+          "90+": 0.0
+        },
+        "max_open_age_days": 42,
+        "avg_dso_paid_days": 41.9,
+        "h1_dso_days": 41.33,
+        "h2_dso_days": 42.67,
+        "dso_drift_days": 1.33,
+        "open_invoice_count": 3,
+        "open_invoices": [
+          {
+            "invoice_number": "SGP/2610/0235",
+            "date": "2026-10-19",
+            "original_amount": 270838.32,
+            "settled_amount": 0.0,
+            "open_amount": 270838.32,
+            "age_days": 42,
+            "bucket": "31-60"
+          },
+          {
+            "invoice_number": "SGP/2611/0256",
+            "date": "2026-11-07",
+            "original_amount": 260961.72,
+            "settled_amount": 0.0,
+            "open_amount": 260961.72,
+            "age_days": 23,
+            "bucket": "0-30"
+          },
+          {
+            "invoice_number": "SGP/2611/0257",
+            "date": "2026-11-16",
+            "original_amount": 220211.6,
+            "settled_amount": 0.0,
+            "open_amount": 220211.6,
+            "age_days": 14,
+            "bucket": "0-30"
+          }
+        ]
+      },
+      {
+        "customer": "Meridian Packaging LLP",
+        "taxable_sales_12m": 7159665.0,
+        "revenue_share_pct": 10.92,
+        "open_receivables": 679438.1,
+        "receivables_share_pct": 6.42,
+        "buckets": {
+          "0-30": 679438.1,
+          "31-60": 0.0,
+          "61-90": 0.0,
+          "90+": 0.0
+        },
+        "max_open_age_days": 27,
+        "avg_dso_paid_days": 35.79,
+        "h1_dso_days": 35.89,
+        "h2_dso_days": 35.67,
+        "dso_drift_days": -0.22,
+        "open_invoice_count": 3,
+        "open_invoices": [
+          {
+            "invoice_number": "SGP/2611/0249",
+            "date": "2026-11-03",
+            "original_amount": 220719.0,
+            "settled_amount": 0.0,
+            "open_amount": 220719.0,
+            "age_days": 27,
+            "bucket": "0-30"
+          },
+          {
+            "invoice_number": "SGP/2611/0250",
+            "date": "2026-11-11",
+            "original_amount": 229274.0,
+            "settled_amount": 0.0,
+            "open_amount": 229274.0,
+            "age_days": 19,
+            "bucket": "0-30"
+          },
+          {
+            "invoice_number": "SGP/2611/0251",
+            "date": "2026-11-24",
+            "original_amount": 229445.1,
+            "settled_amount": 0.0,
+            "open_amount": 229445.1,
+            "age_days": 6,
+            "bucket": "0-30"
+          }
+        ]
+      },
+      {
+        "customer": "Nordwind Appliances India",
+        "taxable_sales_12m": 3923040.0,
+        "revenue_share_pct": 5.98,
+        "open_receivables": 383112.96,
+        "receivables_share_pct": 3.62,
+        "buckets": {
+          "0-30": 383112.96,
+          "31-60": 0.0,
+          "61-90": 0.0,
+          "90+": 0.0
+        },
+        "max_open_age_days": 21,
+        "avg_dso_paid_days": 35.05,
+        "h1_dso_days": 35.5,
+        "h2_dso_days": 34.5,
+        "dso_drift_days": -1.0,
+        "open_invoice_count": 2,
+        "open_invoices": [
+          {
+            "invoice_number": "SGP/2611/0258",
+            "date": "2026-11-09",
+            "original_amount": 193737.12,
+            "settled_amount": 0.0,
+            "open_amount": 193737.12,
+            "age_days": 21,
+            "bucket": "0-30"
+          },
+          {
+            "invoice_number": "SGP/2611/0259",
+            "date": "2026-11-16",
+            "original_amount": 189375.84,
+            "settled_amount": 0.0,
+            "open_amount": 189375.84,
+            "age_days": 14,
+            "bucket": "0-30"
+          }
+        ]
+      },
+      {
+        "customer": "Orbit Toys Pvt Ltd",
+        "taxable_sales_12m": 3260438.0,
+        "revenue_share_pct": 4.97,
+        "open_receivables": 362396.88,
+        "receivables_share_pct": 3.43,
+        "buckets": {
+          "0-30": 362396.88,
+          "31-60": 0.0,
+          "61-90": 0.0,
+          "90+": 0.0
+        },
+        "max_open_age_days": 27,
+        "avg_dso_paid_days": 46.36,
+        "h1_dso_days": 46.33,
+        "h2_dso_days": 46.4,
+        "dso_drift_days": 0.07,
+        "open_invoice_count": 1,
+        "open_invoices": [
+          {
+            "invoice_number": "SGP/2611/0263",
+            "date": "2026-11-03",
+            "original_amount": 362396.88,
+            "settled_amount": 0.0,
+            "open_amount": 362396.88,
+            "age_days": 27,
+            "bucket": "0-30"
+          }
+        ]
+      },
+      {
+        "customer": "Vimal Electricals",
+        "taxable_sales_12m": 3351768.0,
+        "revenue_share_pct": 5.11,
+        "open_receivables": 339924.96,
+        "receivables_share_pct": 3.21,
+        "buckets": {
+          "0-30": 339924.96,
+          "31-60": 0.0,
+          "61-90": 0.0,
+          "90+": 0.0
+        },
+        "max_open_age_days": 21,
+        "avg_dso_paid_days": 48.64,
+        "h1_dso_days": 49.83,
+        "h2_dso_days": 47.2,
+        "dso_drift_days": -2.63,
+        "open_invoice_count": 1,
+        "open_invoices": [
+          {
+            "invoice_number": "SGP/2611/0260",
+            "date": "2026-11-09",
+            "original_amount": 339924.96,
+            "settled_amount": 0.0,
+            "open_amount": 339924.96,
+            "age_days": 21,
+            "bucket": "0-30"
+          }
+        ]
+      },
+      {
+        "customer": "Indus Medical Devices",
+        "taxable_sales_12m": 3294162.0,
+        "revenue_share_pct": 5.02,
+        "open_receivables": 320724.0,
+        "receivables_share_pct": 3.03,
+        "buckets": {
+          "0-30": 320724.0,
+          "31-60": 0.0,
+          "61-90": 0.0,
+          "90+": 0.0
+        },
+        "max_open_age_days": 27,
+        "avg_dso_paid_days": 28.27,
+        "h1_dso_days": 29.0,
+        "h2_dso_days": 27.4,
+        "dso_drift_days": -1.6,
+        "open_invoice_count": 1,
+        "open_invoices": [
+          {
+            "invoice_number": "SGP/2611/0262",
+            "date": "2026-11-03",
+            "original_amount": 320724.0,
+            "settled_amount": 0.0,
+            "open_amount": 320724.0,
+            "age_days": 27,
+            "bucket": "0-30"
+          }
+        ]
+      },
+      {
+        "customer": "Prakash Home Products",
+        "taxable_sales_12m": 3310640.0,
+        "revenue_share_pct": 5.05,
+        "open_receivables": 312086.4,
+        "receivables_share_pct": 2.95,
+        "buckets": {
+          "0-30": 312086.4,
+          "31-60": 0.0,
+          "61-90": 0.0,
+          "90+": 0.0
+        },
+        "max_open_age_days": 21,
+        "avg_dso_paid_days": 35.82,
+        "h1_dso_days": 34.83,
+        "h2_dso_days": 37.0,
+        "dso_drift_days": 2.17,
+        "open_invoice_count": 1,
+        "open_invoices": [
+          {
+            "invoice_number": "SGP/2611/0261",
+            "date": "2026-11-09",
+            "original_amount": 312086.4,
+            "settled_amount": 0.0,
+            "open_amount": 312086.4,
+            "age_days": 21,
+            "bucket": "0-30"
+          }
+        ]
+      },
+      {
+        "customer": "Sai Krupa Traders",
+        "taxable_sales_12m": 2575490.0,
+        "revenue_share_pct": 3.93,
+        "open_receivables": 0.0,
+        "receivables_share_pct": 0.0,
+        "buckets": {
+          "0-30": 0.0,
+          "31-60": 0.0,
+          "61-90": 0.0,
+          "90+": 0.0
+        },
+        "max_open_age_days": 0,
+        "avg_dso_paid_days": 25.17,
+        "h1_dso_days": 26.0,
+        "h2_dso_days": 24.33,
+        "dso_drift_days": -1.67,
+        "open_invoice_count": 0,
+        "open_invoices": []
+      }
+    ]
+  },
+  "payables_aging": {
+    "total_open_payables": 3512029.28,
+    "suppliers": [
+      {
+        "supplier": "Deccan Polymers Trading Co.",
+        "total_purchases_gross": 18101962.28,
+        "open_payables": 1555117.28,
+        "buckets": {
+          "0-30": 1555117.28,
+          "31-60": 0.0,
+          "61-90": 0.0,
+          "90+": 0.0
+        },
+        "avg_days_to_pay": 36.73,
+        "open_bills": [
+          {
+            "bill_number": "PI-0089",
+            "date": "2026-11-03",
+            "original_amount": 777848.92,
+            "open_amount": 777848.92,
+            "age_days": 27,
+            "bucket": "0-30"
+          },
+          {
+            "bill_number": "PI-0090",
+            "date": "2026-11-16",
+            "original_amount": 777268.36,
+            "open_amount": 777268.36,
+            "age_days": 14,
+            "bucket": "0-30"
+          }
+        ]
+      },
+      {
+        "supplier": "Western Resins & Chemicals",
+        "total_purchases_gross": 17512408.32,
+        "open_payables": 1523389.44,
+        "buckets": {
+          "0-30": 1523389.44,
+          "31-60": 0.0,
+          "61-90": 0.0,
+          "90+": 0.0
+        },
+        "avg_days_to_pay": 37.86,
+        "open_bills": [
+          {
+            "bill_number": "PI-0091",
+            "date": "2026-11-05",
+            "original_amount": 782085.12,
+            "open_amount": 782085.12,
+            "age_days": 25,
+            "bucket": "0-30"
+          },
+          {
+            "bill_number": "PI-0092",
+            "date": "2026-11-16",
+            "original_amount": 741304.32,
+            "open_amount": 741304.32,
+            "age_days": 14,
+            "bucket": "0-30"
+          }
+        ]
+      },
+      {
+        "supplier": "Shakti Masterbatch Industries",
+        "total_purchases_gross": 2720136.0,
+        "open_payables": 233498.4,
+        "buckets": {
+          "0-30": 233498.4,
+          "31-60": 0.0,
+          "61-90": 0.0,
+          "90+": 0.0
+        },
+        "avg_days_to_pay": 35.91,
+        "open_bills": [
+          {
+            "bill_number": "PI-0093",
+            "date": "2026-11-05",
+            "original_amount": 116749.2,
+            "open_amount": 116749.2,
+            "age_days": 25,
+            "bucket": "0-30"
+          },
+          {
+            "bill_number": "PI-0094",
+            "date": "2026-11-17",
+            "original_amount": 116749.2,
+            "open_amount": 116749.2,
+            "age_days": 13,
+            "bucket": "0-30"
+          }
+        ]
+      },
+      {
+        "supplier": "Om Corrugated Boxes",
+        "total_purchases_gross": 2331104.16,
+        "open_payables": 200024.16,
+        "buckets": {
+          "0-30": 200024.16,
+          "31-60": 0.0,
+          "61-90": 0.0,
+          "90+": 0.0
+        },
+        "avg_days_to_pay": 37.32,
+        "open_bills": [
+          {
+            "bill_number": "PI-0095",
+            "date": "2026-11-05",
+            "original_amount": 100012.08,
+            "open_amount": 100012.08,
+            "age_days": 25,
+            "bucket": "0-30"
+          },
+          {
+            "bill_number": "PI-0096",
+            "date": "2026-11-16",
+            "original_amount": 100012.08,
+            "open_amount": 100012.08,
+            "age_days": 14,
+            "bucket": "0-30"
+          }
+        ]
+      }
+    ]
+  },
+  "debt_and_stress_test": {
+    "existing_loan_ledger": "Term Loan - Sahyadri Co-op Bank",
+    "opening_balance": 2800000.0,
+    "total_principal_repaid": 1320000.0,
+    "total_interest_paid": 252426.0,
+    "closing_balance": 1480000.0,
+    "monthly_principal_repayment": 110000.0,
+    "remaining_months_approx": 13,
+    "implied_annual_interest_rate_pct": 11.5,
+    "current_next_month_emi": 124183.33,
+    "monthly_loan_schedule": [
+      {
+        "date": "2025-12-05",
+        "voucher_number": "PY-0014",
+        "principal": 110000.0,
+        "interest": 26833.0,
+        "total_emi": 136833.0
+      },
+      {
+        "date": "2026-01-05",
+        "voucher_number": "PY-0028",
+        "principal": 110000.0,
+        "interest": 25779.0,
+        "total_emi": 135779.0
+      },
+      {
+        "date": "2026-02-05",
+        "voucher_number": "PY-0043",
+        "principal": 110000.0,
+        "interest": 24725.0,
+        "total_emi": 134725.0
+      },
+      {
+        "date": "2026-03-05",
+        "voucher_number": "PY-0058",
+        "principal": 110000.0,
+        "interest": 23671.0,
+        "total_emi": 133671.0
+      },
+      {
+        "date": "2026-04-06",
+        "voucher_number": "PY-0073",
+        "principal": 110000.0,
+        "interest": 22617.0,
+        "total_emi": 132617.0
+      },
+      {
+        "date": "2026-05-05",
+        "voucher_number": "PY-0088",
+        "principal": 110000.0,
+        "interest": 21563.0,
+        "total_emi": 131563.0
+      },
+      {
+        "date": "2026-06-05",
+        "voucher_number": "PY-0103",
+        "principal": 110000.0,
+        "interest": 20508.0,
+        "total_emi": 130508.0
+      },
+      {
+        "date": "2026-07-06",
+        "voucher_number": "PY-0118",
+        "principal": 110000.0,
+        "interest": 19454.0,
+        "total_emi": 129454.0
+      },
+      {
+        "date": "2026-08-05",
+        "voucher_number": "PY-0133",
+        "principal": 110000.0,
+        "interest": 18400.0,
+        "total_emi": 128400.0
+      },
+      {
+        "date": "2026-09-05",
+        "voucher_number": "PY-0148",
+        "principal": 110000.0,
+        "interest": 17346.0,
+        "total_emi": 127346.0
+      },
+      {
+        "date": "2026-10-05",
+        "voucher_number": "PY-0163",
+        "principal": 110000.0,
+        "interest": 16292.0,
+        "total_emi": 126292.0
+      },
+      {
+        "date": "2026-11-05",
+        "voucher_number": "PY-0170",
+        "principal": 110000.0,
+        "interest": 15238.0,
+        "total_emi": 125238.0
+      }
+    ],
+    "proposed_45l_scenarios": [
+      {
+        "rate_pct": 11.0,
+        "tenure_months": 36,
+        "proposed_emi": 147324.23,
+        "existing_emi_next_month": 124183.33,
+        "combined_monthly_debt_service": 271507.56,
+        "dscr_avg_ebitda": 3.8,
+        "dscr_worst_ebitda": 2.89,
+        "post_tax_dscr_avg": 2.85,
+        "post_tax_dscr_worst": 2.17,
+        "dscr_avg_operating_cash": 1.78,
+        "avg_monthly_surplus_after_debt": 761193.81,
+        "worst_month_surplus_after_debt": 513783.44
+      },
+      {
+        "rate_pct": 11.0,
+        "tenure_months": 48,
+        "proposed_emi": 116304.85,
+        "existing_emi_next_month": 124183.33,
+        "combined_monthly_debt_service": 240488.19,
+        "dscr_avg_ebitda": 4.29,
+        "dscr_worst_ebitda": 3.27,
+        "post_tax_dscr_avg": 3.22,
+        "post_tax_dscr_worst": 2.45,
+        "dscr_avg_operating_cash": 2.01,
+        "avg_monthly_surplus_after_debt": 792213.19,
+        "worst_month_surplus_after_debt": 544802.81
+      },
+      {
+        "rate_pct": 11.0,
+        "tenure_months": 60,
+        "proposed_emi": 97840.9,
+        "existing_emi_next_month": 124183.33,
+        "combined_monthly_debt_service": 222024.24,
+        "dscr_avg_ebitda": 4.65,
+        "dscr_worst_ebitda": 3.54,
+        "post_tax_dscr_avg": 3.49,
+        "post_tax_dscr_worst": 2.65,
+        "dscr_avg_operating_cash": 2.18,
+        "avg_monthly_surplus_after_debt": 810677.14,
+        "worst_month_surplus_after_debt": 563266.76
+      },
+      {
+        "rate_pct": 12.0,
+        "tenure_months": 36,
+        "proposed_emi": 149464.39,
+        "existing_emi_next_month": 124183.33,
+        "combined_monthly_debt_service": 273647.73,
+        "dscr_avg_ebitda": 3.77,
+        "dscr_worst_ebitda": 2.87,
+        "post_tax_dscr_avg": 2.83,
+        "post_tax_dscr_worst": 2.15,
+        "dscr_avg_operating_cash": 1.77,
+        "avg_monthly_surplus_after_debt": 759053.65,
+        "worst_month_surplus_after_debt": 511643.27
+      },
+      {
+        "rate_pct": 12.0,
+        "tenure_months": 48,
+        "proposed_emi": 118502.26,
+        "existing_emi_next_month": 124183.33,
+        "combined_monthly_debt_service": 242685.59,
+        "dscr_avg_ebitda": 4.26,
+        "dscr_worst_ebitda": 3.24,
+        "post_tax_dscr_avg": 3.19,
+        "post_tax_dscr_worst": 2.43,
+        "dscr_avg_operating_cash": 2.0,
+        "avg_monthly_surplus_after_debt": 790015.78,
+        "worst_month_surplus_after_debt": 542605.41
+      },
+      {
+        "rate_pct": 12.0,
+        "tenure_months": 60,
+        "proposed_emi": 100100.01,
+        "existing_emi_next_month": 124183.33,
+        "combined_monthly_debt_service": 224283.35,
+        "dscr_avg_ebitda": 4.6,
+        "dscr_worst_ebitda": 3.5,
+        "post_tax_dscr_avg": 3.45,
+        "post_tax_dscr_worst": 2.63,
+        "dscr_avg_operating_cash": 2.16,
+        "avg_monthly_surplus_after_debt": 808418.03,
+        "worst_month_surplus_after_debt": 561007.65
+      },
+      {
+        "rate_pct": 12.5,
+        "tenure_months": 36,
+        "proposed_emi": 150541.32,
+        "existing_emi_next_month": 124183.33,
+        "combined_monthly_debt_service": 274724.65,
+        "dscr_avg_ebitda": 3.76,
+        "dscr_worst_ebitda": 2.86,
+        "post_tax_dscr_avg": 2.82,
+        "post_tax_dscr_worst": 2.14,
+        "dscr_avg_operating_cash": 1.76,
+        "avg_monthly_surplus_after_debt": 757976.73,
+        "worst_month_surplus_after_debt": 510566.35
+      },
+      {
+        "rate_pct": 12.5,
+        "tenure_months": 48,
+        "proposed_emi": 119610.0,
+        "existing_emi_next_month": 124183.33,
+        "combined_monthly_debt_service": 243793.33,
+        "dscr_avg_ebitda": 4.24,
+        "dscr_worst_ebitda": 3.22,
+        "post_tax_dscr_avg": 3.18,
+        "post_tax_dscr_worst": 2.42,
+        "dscr_avg_operating_cash": 1.99,
+        "avg_monthly_surplus_after_debt": 788908.05,
+        "worst_month_surplus_after_debt": 541497.67
+      },
+      {
+        "rate_pct": 12.5,
+        "tenure_months": 60,
+        "proposed_emi": 101240.72,
+        "existing_emi_next_month": 124183.33,
+        "combined_monthly_debt_service": 225424.06,
+        "dscr_avg_ebitda": 4.58,
+        "dscr_worst_ebitda": 3.48,
+        "post_tax_dscr_avg": 3.44,
+        "post_tax_dscr_worst": 2.61,
+        "dscr_avg_operating_cash": 2.15,
+        "avg_monthly_surplus_after_debt": 807277.32,
+        "worst_month_surplus_after_debt": 559866.94
+      },
+      {
+        "rate_pct": 13.0,
+        "tenure_months": 36,
+        "proposed_emi": 151622.78,
+        "existing_emi_next_month": 124183.33,
+        "combined_monthly_debt_service": 275806.12,
+        "dscr_avg_ebitda": 3.74,
+        "dscr_worst_ebitda": 2.85,
+        "post_tax_dscr_avg": 2.81,
+        "post_tax_dscr_worst": 2.14,
+        "dscr_avg_operating_cash": 1.76,
+        "avg_monthly_surplus_after_debt": 756895.26,
+        "worst_month_surplus_after_debt": 509484.88
+      },
+      {
+        "rate_pct": 13.0,
+        "tenure_months": 48,
+        "proposed_emi": 120723.73,
+        "existing_emi_next_month": 124183.33,
+        "combined_monthly_debt_service": 244907.06,
+        "dscr_avg_ebitda": 4.22,
+        "dscr_worst_ebitda": 3.21,
+        "post_tax_dscr_avg": 3.16,
+        "post_tax_dscr_worst": 2.4,
+        "dscr_avg_operating_cash": 1.98,
+        "avg_monthly_surplus_after_debt": 787794.31,
+        "worst_month_surplus_after_debt": 540383.94
+      },
+      {
+        "rate_pct": 13.0,
+        "tenure_months": 60,
+        "proposed_emi": 102388.83,
+        "existing_emi_next_month": 124183.33,
+        "combined_monthly_debt_service": 226572.16,
+        "dscr_avg_ebitda": 4.56,
+        "dscr_worst_ebitda": 3.47,
+        "post_tax_dscr_avg": 3.42,
+        "post_tax_dscr_worst": 2.6,
+        "dscr_avg_operating_cash": 2.14,
+        "avg_monthly_surplus_after_debt": 806129.21,
+        "worst_month_surplus_after_debt": 558718.84
+      },
+      {
+        "rate_pct": 14.0,
+        "tenure_months": 36,
+        "proposed_emi": 153799.33,
+        "existing_emi_next_month": 124183.33,
+        "combined_monthly_debt_service": 277982.67,
+        "dscr_avg_ebitda": 3.71,
+        "dscr_worst_ebitda": 2.82,
+        "post_tax_dscr_avg": 2.79,
+        "post_tax_dscr_worst": 2.12,
+        "dscr_avg_operating_cash": 1.74,
+        "avg_monthly_surplus_after_debt": 754718.71,
+        "worst_month_surplus_after_debt": 507308.33
+      },
+      {
+        "rate_pct": 14.0,
+        "tenure_months": 48,
+        "proposed_emi": 122969.14,
+        "existing_emi_next_month": 124183.33,
+        "combined_monthly_debt_service": 247152.48,
+        "dscr_avg_ebitda": 4.18,
+        "dscr_worst_ebitda": 3.18,
+        "post_tax_dscr_avg": 3.13,
+        "post_tax_dscr_worst": 2.38,
+        "dscr_avg_operating_cash": 1.96,
+        "avg_monthly_surplus_after_debt": 785548.9,
+        "worst_month_surplus_after_debt": 538138.52
+      },
+      {
+        "rate_pct": 14.0,
+        "tenure_months": 60,
+        "proposed_emi": 104707.13,
+        "existing_emi_next_month": 124183.33,
+        "combined_monthly_debt_service": 228890.46,
+        "dscr_avg_ebitda": 4.51,
+        "dscr_worst_ebitda": 3.43,
+        "post_tax_dscr_avg": 3.38,
+        "post_tax_dscr_worst": 2.57,
+        "dscr_avg_operating_cash": 2.12,
+        "avg_monthly_surplus_after_debt": 803810.91,
+        "worst_month_surplus_after_debt": 556400.54
+      }
+    ]
+  },
+  "inventory": {
+    "opening_total_value": 3058600.0,
+    "closing_total_value": 3338190.0,
+    "net_inventory_build": 279590.0,
+    "items": [
+      {
+        "stock_item": "PP granules",
+        "unit": "Kg",
+        "opening_qty": 6200.0,
+        "opening_value": 731600.0,
+        "purchased_qty": 60369.0,
+        "purchased_value": 7123542.0,
+        "sold_qty": 0.0,
+        "sold_sales_value": 0.0,
+        "closing_qty": 6900.0,
+        "closing_value": 814200.0,
+        "value_change": 82600.0
+      },
+      {
+        "stock_item": "HDPE granules",
+        "unit": "Kg",
+        "opening_qty": 4100.0,
+        "opening_value": 459200.0,
+        "purchased_qty": 73367.0,
+        "purchased_value": 8217104.0,
+        "sold_qty": 0.0,
+        "sold_sales_value": 0.0,
+        "closing_qty": 3900.0,
+        "closing_value": 436800.0,
+        "value_change": -22400.0
+      },
+      {
+        "stock_item": "ABS granules",
+        "unit": "Kg",
+        "opening_qty": 3300.0,
+        "opening_value": 633600.0,
+        "purchased_qty": 77297.0,
+        "purchased_value": 14841024.0,
+        "sold_qty": 0.0,
+        "sold_sales_value": 0.0,
+        "closing_qty": 3700.0,
+        "closing_value": 710400.0,
+        "value_change": 76800.0
+      },
+      {
+        "stock_item": "Masterbatch black",
+        "unit": "Kg",
+        "opening_qty": 420.0,
+        "opening_value": 107100.0,
+        "purchased_qty": 9040.0,
+        "purchased_value": 2305200.0,
+        "sold_qty": 0.0,
+        "sold_sales_value": 0.0,
+        "closing_qty": 450.0,
+        "closing_value": 114750.0,
+        "value_change": 7650.0
+      },
+      {
+        "stock_item": "Cartons",
+        "unit": "Nos",
+        "opening_qty": 9000.0,
+        "opening_value": 252000.0,
+        "purchased_qty": 70554.0,
+        "purchased_value": 1975512.0,
+        "sold_qty": 0.0,
+        "sold_sales_value": 0.0,
+        "closing_qty": 9800.0,
+        "closing_value": 274400.0,
+        "value_change": 22400.0
+      },
+      {
+        "stock_item": "Door trim clip (PP)",
+        "unit": "Nos",
+        "opening_qty": 52000.0,
+        "opening_value": 239200.0,
+        "purchased_qty": 0.0,
+        "purchased_value": 0.0,
+        "sold_qty": 1446691.0,
+        "sold_sales_value": 9403491.5,
+        "closing_qty": 61000.0,
+        "closing_value": 280600.0,
+        "value_change": 41400.0
+      },
+      {
+        "stock_item": "Battery cover (PP)",
+        "unit": "Nos",
+        "opening_qty": 4100.0,
+        "opening_value": 110700.0,
+        "purchased_qty": 0.0,
+        "purchased_value": 0.0,
+        "sold_qty": 217999.0,
+        "sold_sales_value": 8283962.0,
+        "closing_qty": 4600.0,
+        "closing_value": 124200.0,
+        "value_change": 13500.0
+      },
+      {
+        "stock_item": "Switch housing (PC)",
+        "unit": "Nos",
+        "opening_qty": 9800.0,
+        "opening_value": 166600.0,
+        "purchased_qty": 0.0,
+        "purchased_value": 0.0,
+        "sold_qty": 774885.0,
+        "sold_sales_value": 18597240.0,
+        "closing_qty": 11200.0,
+        "closing_value": 190400.0,
+        "value_change": 23800.0
+      },
+      {
+        "stock_item": "Fan blade 300mm (ABS)",
+        "unit": "Nos",
+        "opening_qty": 2600.0,
+        "opening_value": 114400.0,
+        "purchased_qty": 0.0,
+        "purchased_value": 0.0,
+        "sold_qty": 208926.0,
+        "sold_sales_value": 12953412.0,
+        "closing_qty": 2900.0,
+        "closing_value": 127600.0,
+        "value_change": 13200.0
+      },
+      {
+        "stock_item": "Crate 20L (HDPE)",
+        "unit": "Nos",
+        "opening_qty": 1500.0,
+        "opening_value": 156000.0,
+        "purchased_qty": 0.0,
+        "purchased_value": 0.0,
+        "sold_qty": 89971.0,
+        "sold_sales_value": 13045795.0,
+        "closing_qty": 1650.0,
+        "closing_value": 171600.0,
+        "value_change": 15600.0
+      },
+      {
+        "stock_item": "Medical tray (PP)",
+        "unit": "Nos",
+        "opening_qty": 7000.0,
+        "opening_value": 88200.0,
+        "purchased_qty": 0.0,
+        "purchased_value": 0.0,
+        "sold_qty": 183009.0,
+        "sold_sales_value": 3294162.0,
+        "closing_qty": 7400.0,
+        "closing_value": 93240.0,
+        "value_change": 5040.0
+      }
+    ]
+  }
+}

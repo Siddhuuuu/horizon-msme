@@ -1,0 +1,21 @@
+# Python / Backend
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+backend/data/horizon.db
+backend/data/uploaded_tally.xml
+backend/.env
+.env
+
+# Frontend / Next.js
+frontend/node_modules/
+frontend/.next/
+frontend/.env.local
+frontend/out/
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+Horizon_*.pdf
+/AGENTS.md
